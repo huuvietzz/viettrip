@@ -1,0 +1,13 @@
+/* Trích từ admin/pages-login.html — scope pg-admin-pages-login */
+
+    body.pg-admin-pages-login .password-toggle {
+      border-left: 0;
+      background: #fff;
+    }
+    body.pg-admin-pages-login .password-toggle:focus {
+      box-shadow: none;
+    }
+    body.pg-admin-pages-login #yourPassword {
+      border-right: 0;
+    }
+  

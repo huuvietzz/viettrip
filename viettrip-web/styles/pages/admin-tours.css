@@ -1,0 +1,143 @@
+/* Trích từ admin/tours.html — scope pg-admin-tours */
+
+    /* ===== PAGINATION ===== */
+    body.pg-admin-tours .custom-pagination-wrapper {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 2px 4px; flex-wrap: wrap; gap: 10px;
+    }
+    body.pg-admin-tours .pagination-info { font-size: .82rem; color: #6c757d; white-space: nowrap; }
+    body.pg-admin-tours .pagination-info span { font-weight: 600; color: #333; }
+    body.pg-admin-tours .custom-pagination { display: flex; align-items: center; gap: 4px; list-style: none; margin: 0; padding: 0; }
+    body.pg-admin-tours .custom-pagination .page-item { display: flex; }
+    body.pg-admin-tours .custom-pagination .page-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 34px; height: 34px; padding: 0 10px;
+      font-size: .82rem; font-weight: 500; color: #4154f1;
+      background: #fff; border: 1.5px solid #c8cef7; border-radius: 6px;
+      cursor: pointer; transition: background .15s, border-color .15s; line-height: 1; user-select: none;
+    }
+    body.pg-admin-tours .custom-pagination .page-btn:hover:not(.active):not(.disabled):not(.ellipsis) { background: #eef0fd; border-color: #4154f1; }
+    body.pg-admin-tours .custom-pagination .page-btn.active {
+      background: #4154f1; border-color: #4154f1; color: #fff; font-weight: 700;
+      box-shadow: 0 2px 8px rgba(65, 84, 241, .25); pointer-events: none;
+    }
+    body.pg-admin-tours .custom-pagination .page-btn.disabled { color: #b8bfd8; border-color: #e6e9f5; background: #f7f8fc; pointer-events: none; }
+    body.pg-admin-tours .custom-pagination .page-btn.ellipsis { border: none; background: transparent; color: #9aa0bc; pointer-events: none; min-width: 24px; }
+
+    /* ===== LOADING OVERLAY ===== */
+    body.pg-admin-tours .table-wrapper { position: relative; }
+    body.pg-admin-tours #tableLoadingOverlay {
+      display: none; position: absolute; inset: 0;
+      background: rgba(255, 255, 255, .7); z-index: 10;
+      align-items: center; justify-content: center;
+    }
+    body.pg-admin-tours #tableLoadingOverlay.show { display: flex; }
+
+    /* ===== ẢNH ĐẠI DIỆN TRONG BẢNG ===== */
+    body.pg-admin-tours .tour-thumb { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 1px solid #e3e6f0; display: block; }
+    body.pg-admin-tours .tour-thumb-empty {
+      width: 48px; height: 48px; border-radius: 50%; border: 1px dashed #d0d5e2;
+      background: #f8f9fc; color: #b0b6c8;
+      display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+    }
+
+    body.pg-admin-tours .tour-code {
+      background: #f1f3f9; color: #5a6a85; padding: 2px 6px;
+      border-radius: 4px; font-size: .8rem; font-family: monospace; white-space: nowrap;
+    }
+    body.pg-admin-tours .price-text { font-weight: 600; color: #333; white-space: nowrap; }
+    body.pg-admin-tours .hidden-warning { font-size: .75rem; color: #b26a00; }
+
+    /* ===== CÔNG TẮC TRẠNG THÁI ===== */
+    body.pg-admin-tours .status-switch { position: relative; display: inline-block; width: 52px; height: 28px; vertical-align: middle; }
+    body.pg-admin-tours .status-switch input { position: absolute; opacity: 0; width: 0; height: 0; }
+    body.pg-admin-tours .status-switch .slider { position: absolute; inset: 0; cursor: pointer; background: #cfd4dc; border-radius: 999px; transition: background .2s; }
+    body.pg-admin-tours .status-switch .slider::before {
+      content: ""; position: absolute; left: 3px; top: 3px;
+      width: 22px; height: 22px; border-radius: 50%; background: #fff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .25);
+      background-repeat: no-repeat; background-position: center; background-size: 14px;
+      transition: transform .2s;
+    }
+    body.pg-admin-tours .status-switch input:checked + .slider { background: #1e9e4a; }
+    body.pg-admin-tours .status-switch input:checked + .slider::before {
+      transform: translateX(24px);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='%231e9e4a'/%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-4.8' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    }
+    body.pg-admin-tours .status-switch input:focus-visible + .slider { outline: 2px solid #4154f1; outline-offset: 2px; }
+    body.pg-admin-tours .status-switch input:disabled + .slider { opacity: .6; cursor: progress; }
+
+    /* ===== NÚT LỌC + CHIP BỘ LỌC ===== */
+    body.pg-admin-tours .btn-filter { position: relative; height: 31px; width: 38px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+    body.pg-admin-tours .btn-filter .filter-count {
+      position: absolute; top: -7px; right: -7px; font-size: .68rem; min-width: 18px;
+      padding: 2px 5px; border-radius: 10px;
+    }
+    body.pg-admin-tours .active-filter-bar {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+      padding: 10px 2px; border-top: 1px solid #ebeef4; font-size: .85rem; color: #555;
+    }
+    body.pg-admin-tours .filter-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #eef0fd; color: #4154f1; border: 1px solid #d5dafb;
+      border-radius: 6px; padding: 2px 4px 2px 10px; font-size: .8rem;
+    }
+    body.pg-admin-tours .filter-chip button { border: 0; background: none; color: inherit; padding: 0 4px; line-height: 1; }
+    body.pg-admin-tours .filter-chip button:hover { color: #dc3545; }
+    body.pg-admin-tours .btn-clear-all { border: 0; background: none; color: #6c757d; margin-left: auto; padding: 2px 6px; }
+    body.pg-admin-tours .btn-clear-all:hover { color: #dc3545; }
+
+    /* ===== Ô CHỌN CÓ TÌM KIẾM (Choices.js) — chỉnh cho giống form-select của Bootstrap ===== */
+    body.pg-admin-tours #filterModal .choices { margin-bottom: 0; }
+    body.pg-admin-tours #filterModal .choices__inner {
+      min-height: 38px; padding: 4px 10px; background: #fff;
+      border: 1px solid #dee2e6; border-radius: .375rem; font-size: 1rem;
+    }
+    body.pg-admin-tours #filterModal .choices.is-focused .choices__inner,
+    body.pg-admin-tours #filterModal .choices.is-open .choices__inner { border-color: #86b7fe; box-shadow: 0 0 0 .25rem rgba(13, 110, 253, .15); }
+    body.pg-admin-tours #filterModal .choices__list--single { padding: 4px 16px 4px 2px; }
+    body.pg-admin-tours #filterModal .choices__placeholder { opacity: 1; color: #6c757d; }
+    body.pg-admin-tours #filterModal .choices__list--dropdown, body.pg-admin-tours #filterModal .choices__list[aria-expanded] {
+      border-radius: .375rem; box-shadow: 0 6px 20px rgba(0, 0, 0, .1); z-index: 20;
+    }
+    body.pg-admin-tours #filterModal .choices__list--dropdown .choices__item--selectable.is-highlighted { background: #eef0fd; }
+    body.pg-admin-tours #filterModal .choices__input--cloned { font-size: .95rem; }
+    body.pg-admin-tours #filterModal .choices[data-type*=select-one] .choices__button { opacity: .5; margin-right: 22px; }
+    body.pg-admin-tours #filterModal .choices[data-type*=select-one] .choices__button:hover { opacity: 1; }
+
+    /* ===== SẮP XẾP THEO CỘT ===== */
+    body.pg-admin-tours .sort-btn {
+      border: 0; background: none; padding: 0; font: inherit; font-weight: inherit; color: inherit;
+      display: inline-flex; align-items: center; gap: 4px; cursor: pointer; white-space: nowrap;
+    }
+    body.pg-admin-tours .sort-btn:hover { color: #4154f1; }
+    body.pg-admin-tours .sort-btn:focus-visible { outline: 2px solid #4154f1; outline-offset: 2px; border-radius: 4px; }
+    body.pg-admin-tours .sort-btn .sort-icon { font-size: .8rem; color: #adb5bd; opacity: 0; transition: opacity .15s; }
+    body.pg-admin-tours .sort-btn:hover .sort-icon { opacity: .6; }
+    body.pg-admin-tours .sort-btn.sort-active { color: #4154f1; }
+    body.pg-admin-tours .sort-btn.sort-active .sort-icon { opacity: 1; color: #4154f1; font-size: 1rem; }
+
+    /* Tên tour dài: tối đa 2 dòng, phần dư thành "…", rê chuột xem tên đầy đủ */
+    body.pg-admin-tours .tour-name {
+      display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
+      overflow: hidden; overflow-wrap: anywhere;
+      max-width: 340px; line-height: 1.35; font-weight: 600; color: #212529;
+    }
+
+    /* ===== BẢNG: tiêu đề + cột ngắn không xuống dòng, thiếu chỗ thì cuộn ngang ===== */
+    body.pg-admin-tours #tourTable th { white-space: nowrap; }
+    body.pg-admin-tours #tourTable .cell-nowrap {
+      white-space: nowrap; max-width: 180px;
+      overflow: hidden; text-overflow: ellipsis;   /* tên danh mục / địa điểm quá dài → "…" */
+    }
+
+    /* ===== BADGE DANH MỤC / ĐỊA ĐIỂM ===== */
+    body.pg-admin-tours .tag {
+      display: inline-flex; align-items: center; gap: 4px; max-width: 170px;
+      padding: 3px 10px; border-radius: 6px; font-size: .8rem; font-weight: 500;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; vertical-align: middle;
+    }
+    body.pg-admin-tours .tag-category { background: #eef0fd; color: #3f51d9; border: 1px solid #d5dafb; }
+    body.pg-admin-tours .tag-location { background: #f3f4f6; color: #4b5563; border: 1px solid #e5e7eb; }
+    body.pg-admin-tours .tag-muted    { background: #fff8e6; color: #9a6700; border: 1px solid #f5dfa8; }   /* danh mục / địa điểm đang ẩn */
+  

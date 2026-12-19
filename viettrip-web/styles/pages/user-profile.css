@@ -1,0 +1,424 @@
+/* Trích từ user/profile.html — scope pg-user-profile */
+
+        body.pg-user-profile .profile-page {
+            background-color: #f6f7f9;
+            min-height: 100vh;
+        }
+
+        /* Thẻ bên trái: avatar + menu */
+        body.pg-user-profile .profile-sidebar {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 1px 10px rgba(0, 0, 0, .05);
+            overflow: hidden;
+            position: sticky;
+            top: calc(var(--header-height) + 24px);
+        }
+
+        body.pg-user-profile .profile-sidebar-head {
+            padding: 28px 20px 24px;
+            text-align: center;
+            border-bottom: 1px solid #eef0f2;
+        }
+
+        /* ===== AVATAR ===== */
+        body.pg-user-profile .avatar-wrap {
+            position: relative;
+            width: 96px;
+            height: 96px;
+            margin: 0 auto 10px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        body.pg-user-profile .avatar-wrap:focus-visible {
+            outline: 3px solid color-mix(in srgb, var(--accent-color), transparent 60%);
+            outline-offset: 3px;
+        }
+
+        /* Avatar mặc định (hình người rỗng kiểu Facebook) */
+        body.pg-user-profile .profile-avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            overflow: hidden;
+            background-color: #e4e6eb;
+        }
+
+        body.pg-user-profile .profile-avatar-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+            box-shadow: 0 0 0 3px #fff, 0 2px 10px rgba(0, 0, 0, .12);
+        }
+
+        /* Lớp phủ icon máy ảnh khi rê chuột / đang tải lên */
+        body.pg-user-profile .avatar-overlay {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, .45);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            opacity: 0;
+            transition: opacity .2s;
+        }
+
+        body.pg-user-profile .avatar-wrap:hover .avatar-overlay,
+        body.pg-user-profile .avatar-wrap.uploading .avatar-overlay {
+            opacity: 1;
+        }
+
+        body.pg-user-profile .avatar-wrap.uploading {
+            pointer-events: none;
+        }
+
+        body.pg-user-profile .avatar-actions {
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        body.pg-user-profile .avatar-actions button {
+            border: 0;
+            background: none;
+            padding: 0;
+            color: var(--accent-color);
+            font-weight: 500;
+        }
+
+        body.pg-user-profile .avatar-actions button:hover {
+            text-decoration: underline;
+        }
+
+        body.pg-user-profile .avatar-actions .btn-remove {
+            color: #dc3545;
+        }
+
+        body.pg-user-profile .avatar-msg {
+            font-size: 12.5px;
+            margin-bottom: 10px;
+        }
+
+        body.pg-user-profile .profile-name {
+            font-weight: 600;
+            font-size: 17px;
+            margin-bottom: 2px;
+        }
+
+        body.pg-user-profile .profile-email {
+            font-size: 13px;
+            color: #6c757d;
+            word-break: break-all;
+        }
+
+        body.pg-user-profile .profile-nav .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 22px;
+            color: #495057;
+            font-size: 15px;
+            border: 0;
+            border-left: 3px solid transparent;
+            border-radius: 0;
+            width: 100%;
+            text-align: left;
+            background: none;
+        }
+
+        body.pg-user-profile .profile-nav .nav-link i {
+            font-size: 18px;
+        }
+
+        body.pg-user-profile .profile-nav .nav-link:hover {
+            background-color: #f8f9fa;
+            color: var(--accent-color);
+        }
+
+        body.pg-user-profile .profile-nav .nav-link.active {
+            background-color: color-mix(in srgb, var(--accent-color), transparent 92%);
+            border-left-color: var(--accent-color);
+            color: var(--accent-color);
+            font-weight: 500;
+        }
+
+        body.pg-user-profile .profile-nav .nav-link.text-danger:hover {
+            color: #dc3545;
+            background-color: #fff5f5;
+        }
+
+        /* Thẻ nội dung bên phải */
+        body.pg-user-profile .profile-card {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 1px 10px rgba(0, 0, 0, .05);
+            padding: 28px 32px 32px;
+        }
+
+        body.pg-user-profile .profile-card-title {
+            font-weight: 600;
+            font-size: 19px;
+            margin-bottom: 4px;
+        }
+
+        body.pg-user-profile .profile-card-desc {
+            font-size: 14px;
+            color: #6c757d;
+            margin-bottom: 24px;
+        }
+
+        body.pg-user-profile .profile-card .form-label {
+            font-weight: 500;
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        body.pg-user-profile .profile-card .form-control,
+        body.pg-user-profile .profile-card .form-select {
+            border-radius: 8px;
+            padding: .6rem .9rem;
+            font-size: .95rem;
+            border-color: #dee2e6;
+        }
+
+        body.pg-user-profile .profile-card .form-control:focus,
+        body.pg-user-profile .profile-card .form-select:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 .2rem color-mix(in srgb, var(--accent-color), transparent 88%);
+        }
+
+        body.pg-user-profile .profile-card .form-control:disabled {
+            background-color: #f1f3f5;
+            color: #6c757d;
+        }
+
+        body.pg-user-profile .btn-accent {
+            background-color: var(--accent-color);
+            color: #fff;
+            border-radius: 8px;
+            padding: .6rem 1.6rem;
+            font-weight: 500;
+            border: none;
+        }
+
+        body.pg-user-profile .btn-accent:hover {
+            background-color: color-mix(in srgb, var(--accent-color), #000 12%);
+            color: #fff;
+        }
+
+        body.pg-user-profile .btn-accent:disabled {
+            opacity: .6;
+        }
+
+        body.pg-user-profile .password-wrap {
+            position: relative;
+        }
+
+        body.pg-user-profile .password-wrap .form-control {
+            padding-right: 2.75rem;
+        }
+
+        body.pg-user-profile .password-wrap .toggle-eye {
+            position: absolute;
+            top: 50%;
+            right: .9rem;
+            transform: translateY(-50%);
+            border: 0;
+            background: transparent;
+            color: #6c757d;
+            padding: 0;
+            line-height: 1;
+            z-index: 5;
+        }
+
+        body.pg-user-profile .confirm-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background-color: #fdeaea;
+            color: #dc3545;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin: 0 auto 16px;
+        }
+
+        body.pg-user-profile .confirm-modal .btn {
+            border-radius: 8px;
+            padding: .55rem 1rem;
+            font-weight: 500;
+        }
+
+        /* ===== MÃ KHUYẾN MÃI: phiếu giảm giá ===== */
+        body.pg-user-profile .promo-list { display: flex; flex-direction: column; gap: 16px; }
+        body.pg-user-profile .voucher {
+            display: flex; min-height: 150px; background: #fff;
+            border-radius: 12px; box-shadow: 0 1px 8px rgba(0, 0, 0, .07); overflow: hidden;
+        }
+        /* Khối màu bên trái, mép phải răng cưa (khoét bán nguyệt bằng mask) */
+        body.pg-user-profile .voucher-left {
+            flex: 0 0 150px; padding: 16px 18px 16px 12px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+            background: var(--accent-color); color: #fff;
+            -webkit-mask: radial-gradient(5px at right, #0000 97%, #000) right / 100% 14px repeat-y;
+            mask: radial-gradient(5px at right, #0000 97%, #000) right / 100% 14px repeat-y;
+        }
+        body.pg-user-profile .voucher-value { font-size: 34px; font-weight: 800; line-height: 1.1; letter-spacing: -.5px; }
+        body.pg-user-profile .voucher-unit { font-size: 13px; font-weight: 700; letter-spacing: .04em; margin-top: 4px; opacity: .9; }
+
+        body.pg-user-profile .voucher-body { flex: 1; min-width: 0; padding: 16px 22px; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+        body.pg-user-profile .voucher-name { font-weight: 700; font-size: 17px; line-height: 1.35; color: #212529; }
+        body.pg-user-profile .voucher-code-row { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #6c757d; }
+        body.pg-user-profile .voucher-code {
+            font-family: monospace; font-weight: 700; font-size: 15px; letter-spacing: .04em;
+            padding: 3px 10px; border: 1px dashed #c7ced8; border-radius: 6px; color: var(--accent-color);
+        }
+        body.pg-user-profile .voucher-copy {
+            border: 0; background: none; padding: 2px 4px; color: #6c757d; font-size: 16px; line-height: 1;
+            border-radius: 4px; transition: color .15s;
+        }
+        body.pg-user-profile .voucher-copy:hover { color: var(--accent-color); }
+        body.pg-user-profile .voucher-copy.copied { color: #198754; }
+        body.pg-user-profile .voucher-desc { font-size: 14px; color: #495057; }
+        body.pg-user-profile .voucher-meta { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: #6c757d; }
+        body.pg-user-profile .voucher-meta i { color: var(--accent-color); font-size: 15px; }
+        body.pg-user-profile .voucher-meta b { color: #495057; font-weight: 500; }
+        body.pg-user-profile .voucher-meta.soon b { color: #dc3545; }
+        /* Mã khách đã dùng hết lượt: mờ + xám, không sao chép được */
+        body.pg-user-profile .voucher.is-used { opacity: .55; filter: grayscale(.85); box-shadow: none; }
+        body.pg-user-profile .voucher.is-used .voucher-copy { display: none; }
+        body.pg-user-profile .voucher-used {
+            display: inline-flex; align-items: center; gap: 5px; align-self: flex-start;
+            padding: 3px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+            background: #eef0f3; color: #495057;
+        }
+        body.pg-user-profile .voucher-used.partial { background: #fff4d6; color: #a86b00; }
+        body.pg-user-profile .promo-empty { text-align: center; color: #6c757d; padding: 36px 12px; }
+        body.pg-user-profile .promo-empty i { font-size: 40px; opacity: .4; display: block; margin-bottom: 8px; }
+        @media (max-width: 575.98px) {
+            body.pg-user-profile .voucher-left { flex-basis: 110px; }
+            body.pg-user-profile .voucher-value { font-size: 26px; }
+            body.pg-user-profile .voucher-body { padding: 14px 14px; }
+        }
+
+        /* ===== ĐƠN ĐẶT TOUR ===== */
+        body.pg-user-profile .bk-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+        body.pg-user-profile .bk-filter button {
+            border: 1px solid #dee2e6; background: #fff; color: #495057; border-radius: 999px;
+            padding: 6px 16px; font-size: 14px; transition: all .15s;
+        }
+        body.pg-user-profile .bk-filter button:hover { border-color: var(--accent-color); color: var(--accent-color); }
+        body.pg-user-profile .bk-filter button.active { background: var(--accent-color); border-color: var(--accent-color); color: #fff; }
+
+        body.pg-user-profile .bk-list { display: flex; flex-direction: column; gap: 16px; }
+        body.pg-user-profile .bk-item { border: 1px solid #e6e9f0; border-radius: 12px; overflow: hidden; transition: box-shadow .2s; }
+        body.pg-user-profile .bk-item:hover { box-shadow: 0 4px 16px rgba(16, 24, 40, .07); }
+        body.pg-user-profile .bk-item-head {
+            display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+            padding: 11px 18px; background: #f8f9fb; border-bottom: 1px solid #eef0f4; font-size: 13.5px; color: #6c757d;
+        }
+        body.pg-user-profile .bk-item-head b { color: #212529; font-weight: 600; letter-spacing: .02em; }
+        body.pg-user-profile .bk-item-body { display: flex; gap: 16px; padding: 16px 18px; }
+        body.pg-user-profile .bk-thumb { flex: 0 0 132px; height: 92px; border-radius: 8px; overflow: hidden; background: #e9edf3; }
+        body.pg-user-profile .bk-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        body.pg-user-profile .bk-info { flex: 1; min-width: 0; }
+        body.pg-user-profile .bk-tour { font-weight: 600; font-size: 16px; line-height: 1.4; margin-bottom: 8px; }
+        body.pg-user-profile .bk-tour a { color: #212529; }
+        body.pg-user-profile .bk-tour a:hover { color: var(--accent-color); }
+        body.pg-user-profile .bk-meta { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14px; color: #495057; }
+        body.pg-user-profile .bk-meta i { color: var(--accent-color); margin-right: 6px; }
+        body.pg-user-profile .bk-item-foot {
+            display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+            padding: 12px 18px; border-top: 1px dashed #e6e9f0;
+        }
+        body.pg-user-profile .bk-total { font-size: 14px; color: #6c757d; }
+        body.pg-user-profile .bk-total b { font-size: 18px; color: #d6262c; margin-left: 6px; }
+        body.pg-user-profile .bk-actions { display: flex; gap: 8px; }
+        body.pg-user-profile .bk-actions .btn { border-radius: 8px; font-size: 14px; padding: 6px 14px; }
+
+        body.pg-user-profile .bk-status { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+        body.pg-user-profile .bk-status.UNPAID    { background: #fff4d6; color: #a86b00; }
+        body.pg-user-profile .bk-status.PAID      { background: #e6f7f3; color: #0f8a6a; }
+        body.pg-user-profile .bk-status.COMPLETED { background: #e0f8e9; color: #198754; }
+        body.pg-user-profile .bk-status.CANCELLED { background: #fdecee; color: #dc3545; }
+        body.pg-user-profile .btn-pay { background: #d6262c; color: #fff; border: 0; font-weight: 600; }
+        body.pg-user-profile .btn-pay:hover { background: #b91f24; color: #fff; }
+        body.pg-user-profile .bk-cancel-note { font-size: 13px; color: #6c757d; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        body.pg-user-profile .bk-cancel-note a { color: var(--accent-color); font-weight: 600; }
+
+        /* ===== ĐÁNH GIÁ ===== */
+        body.pg-user-profile .bk-review { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+            padding: 10px 18px; font-size: 14px; border-top: 1px dashed #e6e9f0; }
+        body.pg-user-profile .bk-review.pending { background: #fffaf0; color: #8a5a00; }
+        body.pg-user-profile .bk-review.pending i.bi-chat-heart { margin-right: 6px; }
+        body.pg-user-profile .bk-review.done { background: #fbfcfe; color: #495057; }
+        body.pg-user-profile .rv-hidden-note { background: #fdecee; color: #a12232; border-radius: 10px; padding: 8px 12px; font-size: 13px; }
+        body.pg-user-profile .bk-review .btn-link { font-size: 14px; color: var(--accent-color); text-decoration: none; font-weight: 600; }
+        body.pg-user-profile .btn-review { background: #ffb400; color: #fff; border: 0; border-radius: 8px; font-size: 14px; font-weight: 600; padding: 6px 14px; }
+        body.pg-user-profile .btn-review:hover { background: #f0a500; color: #fff; }
+        body.pg-user-profile .rv-stars { color: #ffb400; white-space: nowrap; letter-spacing: 1px; }
+        body.pg-user-profile .rv-stars.lg { font-size: 20px; }
+        body.pg-user-profile .rv-tour { font-weight: 600; font-size: 16px; line-height: 1.4; }
+        body.pg-user-profile .rv-pick { display: inline-flex; gap: 6px; }
+        body.pg-user-profile .rv-pick button { border: 0; background: none; padding: 2px; font-size: 36px; line-height: 1; color: #d0d5dd; transition: transform .12s, color .12s; }
+        body.pg-user-profile .rv-pick button.on { color: #ffb400; }
+        body.pg-user-profile .rv-pick button:hover { transform: scale(1.12); }
+        body.pg-user-profile .rv-pick button:focus-visible { outline: 2px solid var(--accent-color); border-radius: 6px; }
+        body.pg-user-profile .rv-pick-text { font-weight: 600; margin-top: 4px; min-height: 22px; }
+        body.pg-user-profile .rv-textarea { border-radius: 10px; resize: vertical; }
+        body.pg-user-profile .rv-comment { white-space: pre-line; overflow-wrap: anywhere; font-size: 14px; }
+        body.pg-user-profile .rv-edit-link { font-size: 14px; color: var(--accent-color); text-decoration: none; font-weight: 600; }
+        body.pg-user-profile .rv-reply { margin-top: 12px; padding: 10px 14px; background: #f4f6fb; border-left: 3px solid var(--accent-color); border-radius: 6px; font-size: 14px; white-space: pre-line; }
+
+        /* Modal chi tiết đơn */
+        body.pg-user-profile .bk-detail .modal-content { border: 0; border-radius: 14px; }
+        body.pg-user-profile .bk-sec + .bk-sec { margin-top: 18px; padding-top: 18px; border-top: 1px solid #eef0f4; }
+        body.pg-user-profile .bk-sec-title { font-weight: 600; font-size: 15px; margin-bottom: 10px; }
+        body.pg-user-profile .bk-kv { display: grid; grid-template-columns: 150px 1fr; gap: 6px 12px; font-size: 14px; }
+        body.pg-user-profile .bk-kv dt { font-weight: 400; color: #6c757d; }
+        body.pg-user-profile .bk-kv dd { margin: 0; color: #212529; }
+        body.pg-user-profile .bk-pax { font-size: 14px; margin: 0; }
+        body.pg-user-profile .bk-pax th { color: #6c757d; font-weight: 500; white-space: nowrap; }
+        body.pg-user-profile .bk-price { font-size: 14px; }
+        body.pg-user-profile .bk-price .row-line { display: flex; justify-content: space-between; padding: 4px 0; }
+        body.pg-user-profile .bk-price .discount { color: #198754; }
+        body.pg-user-profile .bk-price .grand { border-top: 1px solid #eef0f4; margin-top: 6px; padding-top: 10px; font-weight: 600; font-size: 16px; }
+        body.pg-user-profile .bk-price .grand span:last-child { color: #d6262c; font-size: 19px; }
+        @media (max-width: 575.98px) {
+            body.pg-user-profile .bk-item-body { flex-direction: column; }
+            body.pg-user-profile .bk-thumb { flex-basis: auto; height: 150px; }
+            body.pg-user-profile .bk-kv { grid-template-columns: 1fr; gap: 2px; }
+            body.pg-user-profile .bk-kv dd { margin-bottom: 6px; }
+        }
+
+        /* ===== TOUR YÊU THÍCH ===== */
+        body.pg-user-profile .fav-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+        body.pg-user-profile .fav-count { font-size: 14px; color: #6c757d; }
+        body.pg-user-profile .fav-grid > div { transition: opacity .25s, transform .25s; }
+        body.pg-user-profile .fav-grid > div.is-removing { opacity: 0; transform: scale(.96); }
+        body.pg-user-profile .fav-empty { text-align: center; color: #6c757d; padding: 40px 12px; }
+        body.pg-user-profile .fav-empty i { font-size: 44px; color: #e0252b; opacity: .35; display: block; margin-bottom: 10px; }
+        body.pg-user-profile .fav-empty .btn { margin-top: 14px; }
+        body.pg-user-profile .fav-more {
+            border: 1.5px solid var(--accent-color); color: var(--accent-color); background: #fff;
+            border-radius: 999px; padding: 8px 30px; font-weight: 600;
+        }
+        body.pg-user-profile .fav-more:hover:not(:disabled) { background: var(--accent-color); color: #fff; }
+
+        @media (max-width: 991.98px) {
+            body.pg-user-profile .profile-sidebar {
+                position: static;
+                margin-bottom: 20px;
+            }
+
+            body.pg-user-profile .profile-card {
+                padding: 22px 18px 26px;
+            }
+        }
+    

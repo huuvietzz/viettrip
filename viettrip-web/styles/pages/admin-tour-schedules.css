@@ -1,0 +1,152 @@
+/* Trích từ admin/tour-schedules.html — scope pg-admin-tour-schedules */
+
+        /* ===== PAGINATION ===== */
+        body.pg-admin-tour-schedules .custom-pagination-wrapper {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 16px 2px 4px; flex-wrap: wrap; gap: 10px;
+        }
+        body.pg-admin-tour-schedules .pagination-info { font-size: .82rem; color: #6c757d; white-space: nowrap; }
+        body.pg-admin-tour-schedules .pagination-info span { font-weight: 600; color: #333; }
+        body.pg-admin-tour-schedules .custom-pagination { display: flex; align-items: center; gap: 4px; list-style: none; margin: 0; padding: 0; }
+        body.pg-admin-tour-schedules .custom-pagination .page-item { display: flex; }
+        body.pg-admin-tour-schedules .custom-pagination .page-btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            min-width: 34px; height: 34px; padding: 0 10px;
+            font-size: .82rem; font-weight: 500; color: #4154f1;
+            background: #fff; border: 1.5px solid #c8cef7; border-radius: 6px;
+            cursor: pointer; transition: background .15s, border-color .15s; line-height: 1; user-select: none;
+        }
+        body.pg-admin-tour-schedules .custom-pagination .page-btn:hover:not(.active):not(.disabled):not(.ellipsis) { background: #eef0fd; border-color: #4154f1; }
+        body.pg-admin-tour-schedules .custom-pagination .page-btn.active {
+            background: #4154f1; border-color: #4154f1; color: #fff; font-weight: 700;
+            box-shadow: 0 2px 8px rgba(65, 84, 241, .25); pointer-events: none;
+        }
+        body.pg-admin-tour-schedules .custom-pagination .page-btn.disabled { color: #b8bfd8; border-color: #e6e9f5; background: #f7f8fc; pointer-events: none; }
+        body.pg-admin-tour-schedules .custom-pagination .page-btn.ellipsis { border: none; background: transparent; color: #9aa0bc; pointer-events: none; min-width: 24px; }
+
+        /* ===== LOADING OVERLAY ===== */
+        body.pg-admin-tour-schedules .table-wrapper { position: relative; }
+        body.pg-admin-tour-schedules #tableLoadingOverlay {
+            display: none; position: absolute; inset: 0;
+            background: rgba(255, 255, 255, .7); z-index: 10;
+            align-items: center; justify-content: center;
+        }
+        body.pg-admin-tour-schedules #tableLoadingOverlay.show { display: flex; }
+
+        body.pg-admin-tour-schedules .code-text {
+            background: #f1f3f9; color: #5a6a85; padding: 2px 6px;
+            border-radius: 4px; font-size: .8rem; font-family: monospace; white-space: nowrap;
+        }
+        body.pg-admin-tour-schedules .price-text { font-weight: 600; color: #333; white-space: nowrap; }
+
+        /* Tên tour dài: tối đa 2 dòng */
+        body.pg-admin-tour-schedules .tour-name {
+            display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
+            overflow: hidden; overflow-wrap: anywhere;
+            max-width: 300px; line-height: 1.35; font-weight: 600; color: #212529;
+        }
+
+        /* ===== NGÀY ĐI / VỀ ===== */
+        body.pg-admin-tour-schedules .date-main { font-weight: 600; color: #212529; white-space: nowrap; }
+        body.pg-admin-tour-schedules .date-sub  { font-size: .78rem; color: #6c757d; white-space: nowrap; }
+
+        /* ===== SỐ CHỖ ===== */
+        body.pg-admin-tour-schedules .slot-cell { min-width: 130px; }
+        body.pg-admin-tour-schedules .slot-text { font-size: .85rem; white-space: nowrap; }
+        body.pg-admin-tour-schedules .slot-bar  { height: 5px; margin: 4px 0 2px; background: #eceff5; }
+        body.pg-admin-tour-schedules .slot-bar .progress-bar { background: #4154f1; }
+        body.pg-admin-tour-schedules .slot-bar.is-high .progress-bar { background: #e8890c; }   /* đã bán ≥ 80% */
+        body.pg-admin-tour-schedules .slot-bar.is-full .progress-bar { background: #dc3545; }
+
+        /* ===== BADGE TRẠNG THÁI ===== */
+        body.pg-admin-tour-schedules .st-badge {
+            display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+            padding: 3px 10px; border-radius: 999px; font-size: .78rem; font-weight: 600;
+        }
+        body.pg-admin-tour-schedules .st-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+        body.pg-admin-tour-schedules .st-available { background: #e7f6ec; color: #1e7e43; }
+        body.pg-admin-tour-schedules .st-full      { background: #fff4e5; color: #b25e00; }
+        body.pg-admin-tour-schedules .st-cancelled { background: #fdecee; color: #c12a3a; }
+        body.pg-admin-tour-schedules .st-departed  { background: #e8eefc; color: #2948b8; }
+        body.pg-admin-tour-schedules .st-finished  { background: #eef0f3; color: #5f6b7a; }
+
+        /* ===== THẺ TOUR (khi mở từ trang tour: ?tourId=) ===== */
+        body.pg-admin-tour-schedules .tour-banner {
+            display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+            padding: 12px 16px; margin-bottom: 14px;
+            background: #f6f7fe; border: 1px solid #e0e4fb; border-radius: 8px;
+        }
+        body.pg-admin-tour-schedules .tour-banner .tb-name { font-weight: 700; color: #012970; }
+        body.pg-admin-tour-schedules .tour-banner .tb-meta { font-size: .85rem; color: #5a6a85; display: flex; gap: 14px; flex-wrap: wrap; }
+
+        /* ===== NÚT LỌC + CHIP BỘ LỌC ===== */
+        body.pg-admin-tour-schedules .btn-filter { position: relative; height: 31px; width: 38px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+        body.pg-admin-tour-schedules .btn-filter .filter-count {
+            position: absolute; top: -7px; right: -7px; font-size: .68rem; min-width: 18px;
+            padding: 2px 5px; border-radius: 10px;
+        }
+        body.pg-admin-tour-schedules .active-filter-bar {
+            display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+            padding: 10px 2px; border-top: 1px solid #ebeef4; font-size: .85rem; color: #555;
+        }
+        body.pg-admin-tour-schedules .filter-chip {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: #eef0fd; color: #4154f1; border: 1px solid #d5dafb;
+            border-radius: 6px; padding: 2px 4px 2px 10px; font-size: .8rem;
+        }
+        body.pg-admin-tour-schedules .filter-chip button { border: 0; background: none; color: inherit; padding: 0 4px; line-height: 1; }
+        body.pg-admin-tour-schedules .filter-chip button:hover { color: #dc3545; }
+        body.pg-admin-tour-schedules .btn-clear-all { border: 0; background: none; color: #6c757d; margin-left: auto; padding: 2px 6px; }
+        body.pg-admin-tour-schedules .btn-clear-all:hover { color: #dc3545; }
+
+        /* ===== Ô CHỌN CÓ TÌM KIẾM (Choices.js) — giống form-select của Bootstrap ===== */
+        body.pg-admin-tour-schedules .modal .choices { margin-bottom: 0; }
+        body.pg-admin-tour-schedules .modal .choices__inner {
+            min-height: 38px; padding: 4px 10px; background: #fff;
+            border: 1px solid #dee2e6; border-radius: .375rem; font-size: 1rem;
+        }
+        body.pg-admin-tour-schedules .modal .choices.is-disabled .choices__inner { background: #e9ecef; }
+        body.pg-admin-tour-schedules .modal .choices.is-focused .choices__inner,
+        body.pg-admin-tour-schedules .modal .choices.is-open .choices__inner { border-color: #86b7fe; box-shadow: 0 0 0 .25rem rgba(13, 110, 253, .15); }
+        body.pg-admin-tour-schedules .modal .choices__list--single { padding: 4px 16px 4px 2px; }
+        body.pg-admin-tour-schedules .modal .choices__placeholder { opacity: 1; color: #6c757d; }
+        body.pg-admin-tour-schedules .modal .choices__list--dropdown, body.pg-admin-tour-schedules .modal .choices__list[aria-expanded] {
+            border-radius: .375rem; box-shadow: 0 6px 20px rgba(0, 0, 0, .1); z-index: 20;
+        }
+        body.pg-admin-tour-schedules .modal .choices__list--dropdown .choices__item--selectable.is-highlighted { background: #eef0fd; }
+        body.pg-admin-tour-schedules .modal .choices__input--cloned { font-size: .95rem; }
+        body.pg-admin-tour-schedules .modal .choices[data-type*=select-one] .choices__button { opacity: .5; margin-right: 22px; }
+        body.pg-admin-tour-schedules .modal .choices[data-type*=select-one] .choices__button:hover { opacity: 1; }
+        body.pg-admin-tour-schedules .modal .is-invalid-choices .choices__inner { border-color: #dc3545; }
+
+        /* ===== SẮP XẾP THEO CỘT ===== */
+        body.pg-admin-tour-schedules .sort-btn {
+            border: 0; background: none; padding: 0; font: inherit; font-weight: inherit; color: inherit;
+            display: inline-flex; align-items: center; gap: 4px; cursor: pointer; white-space: nowrap;
+        }
+        body.pg-admin-tour-schedules .sort-btn:hover { color: #4154f1; }
+        body.pg-admin-tour-schedules .sort-btn:focus-visible { outline: 2px solid #4154f1; outline-offset: 2px; border-radius: 4px; }
+        body.pg-admin-tour-schedules .sort-btn .sort-icon { font-size: .8rem; color: #adb5bd; opacity: 0; transition: opacity .15s; }
+        body.pg-admin-tour-schedules .sort-btn:hover .sort-icon { opacity: .6; }
+        body.pg-admin-tour-schedules .sort-btn.sort-active { color: #4154f1; }
+        body.pg-admin-tour-schedules .sort-btn.sort-active .sort-icon { opacity: 1; color: #4154f1; font-size: 1rem; }
+
+        body.pg-admin-tour-schedules #scheduleTable th { white-space: nowrap; }
+
+        /* ===== FORM THÊM / SỬA ===== */
+        body.pg-admin-tour-schedules .form-label .req { color: #dc3545; }
+        body.pg-admin-tour-schedules .readonly-box {
+            min-height: 38px; padding: 6px 12px; border-radius: .375rem;
+            background: #f4f6fa; border: 1px dashed #d3d9e4; color: #333; font-weight: 600;
+            display: flex; align-items: center;
+        }
+        body.pg-admin-tour-schedules .field-hint { font-size: .78rem; color: #6c757d; margin-top: 4px; }
+        body.pg-admin-tour-schedules .section-label {
+            font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+            color: #8a94a6; margin: 6px 0 -4px;
+        }
+
+        /* ===== MODAL XEM CHI TIẾT ===== */
+        body.pg-admin-tour-schedules .detail-table th { width: 42%; color: #6c757d; font-weight: 500; }
+        body.pg-admin-tour-schedules .detail-table td { font-weight: 500; }
+    

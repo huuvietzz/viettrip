@@ -1,0 +1,22 @@
+/* Trích từ user/contact.html — scope pg-user-contact */
+
+    /* Nút liên hệ nhanh (thay cho form gửi tin nhắn) */
+    body.pg-user-contact .contact-info-box a { color: inherit; }
+    body.pg-user-contact .contact-info-box a:hover { color: var(--accent-color); }
+    body.pg-user-contact .ct-action {
+      height: 100%; display: flex; align-items: center; gap: 14px; padding: 18px 20px;
+      border: 1px solid #e6e9f0; border-radius: 16px; background: #fff; color: #1d2433;
+      transition: border-color .2s, box-shadow .2s, transform .2s;
+    }
+    body.pg-user-contact .ct-action:hover {
+      color: #1d2433; border-color: var(--accent-color);
+      box-shadow: 0 10px 24px rgba(16, 24, 40, .10); transform: translateY(-3px);
+    }
+    body.pg-user-contact .ct-icon {
+      flex: 0 0 48px; height: 48px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+      background: color-mix(in srgb, var(--accent-color) 12%, #fff); color: var(--accent-color);
+    }
+    body.pg-user-contact .ct-action b { display: block; font-size: 16px; }
+    body.pg-user-contact .ct-action small { display: block; font-size: 14px; color: #6b7385; }
+  

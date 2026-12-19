@@ -1,0 +1,99 @@
+/* Trích từ admin/index.html — scope pg-admin-index */
+
+    /* ===== Thanh tiêu đề + chọn khoảng thời gian ===== */
+    body.pg-admin-index .dash-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    body.pg-admin-index .dash-head .pagetitle { margin-bottom: 0; }
+    body.pg-admin-index .period-switch .btn { font-size: .85rem; padding: 5px 14px; }
+    body.pg-admin-index .period-switch .btn-check:checked + .btn { background: #4154f1; border-color: #4154f1; color: #fff; }
+    body.pg-admin-index .updated-at { font-size: .8rem; color: #899bbd; }
+
+    /* ===== Thẻ KPI ===== */
+    body.pg-admin-index .kpi-card .card-body { padding: 18px 20px; }
+    body.pg-admin-index .kpi-label { font-size: .85rem; color: #899bbd; font-weight: 600; margin-bottom: 10px; }
+    body.pg-admin-index .kpi-row { display: flex; align-items: center; gap: 14px; }
+    body.pg-admin-index .kpi-icon {
+      width: 52px; height: 52px; border-radius: 50%; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 1.5rem;
+    }
+    body.pg-admin-index .kpi-value { font-size: 1.45rem; font-weight: 700; color: #012970; line-height: 1.2; white-space: nowrap; }
+    body.pg-admin-index .kpi-delta { font-size: .8rem; margin-top: 3px; }
+    body.pg-admin-index .kpi-delta .up { color: #2eca6a; font-weight: 700; }
+    body.pg-admin-index .kpi-delta .down { color: #dc3545; font-weight: 700; }
+    body.pg-admin-index .kpi-delta .muted { color: #899bbd; }
+    body.pg-admin-index .ic-blue   { background: #f6f6fe; color: #4154f1; }
+    body.pg-admin-index .ic-green  { background: #e0f8e9; color: #2eca6a; }
+    body.pg-admin-index .ic-orange { background: #ffecdf; color: #ff771d; }
+    body.pg-admin-index .ic-purple { background: #f1ebfb; color: #6f42c1; }
+
+    /* ===== Card chung ===== */
+    body.pg-admin-index .card-title .sub { color: #899bbd; font-size: .85rem; font-weight: 400; }
+    body.pg-admin-index .card-head-link { font-size: .85rem; font-weight: 600; }
+    body.pg-admin-index .chart-box { min-height: 330px; }
+
+    /* ===== Bảng ===== */
+    body.pg-admin-index .dash-table { font-size: .875rem; margin-bottom: 0; }
+    body.pg-admin-index .dash-table th { color: #6c757d; font-weight: 600; white-space: nowrap; border-bottom-width: 1px; }
+    body.pg-admin-index .dash-table td { vertical-align: middle; padding-top: 11px; padding-bottom: 11px; }
+    body.pg-admin-index .dash-table .code { font-weight: 600; color: #4154f1; white-space: nowrap; }
+    body.pg-admin-index .dash-table .tour-name { max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    body.pg-admin-index .dash-table .money { font-weight: 600; white-space: nowrap; }
+    body.pg-admin-index .dash-table .nowrap { white-space: nowrap; }
+
+    body.pg-admin-index .bk-badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: .75rem; font-weight: 600; white-space: nowrap; }
+    body.pg-admin-index .bk-PENDING   { background: #fff4d6; color: #a86b00; }
+    body.pg-admin-index .bk-CONFIRMED { background: #e7f0ff; color: #0d6efd; }
+    body.pg-admin-index .bk-COMPLETED { background: #e0f8e9; color: #198754; }
+    body.pg-admin-index .bk-CANCELLED { background: #fdecee; color: #dc3545; }
+
+    body.pg-admin-index .rank { width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+      font-size: .8rem; font-weight: 700; background: #f0f2f8; color: #6c757d; }
+    body.pg-admin-index .rank.r1 { background: #ffe8a3; color: #8a6100; }
+    body.pg-admin-index .rank.r2 { background: #e5e8ef; color: #4a5568; }
+    body.pg-admin-index .rank.r3 { background: #f6dcc6; color: #8a4b14; }
+
+    /* ===== Cần xử lý ===== */
+    body.pg-admin-index .todo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    body.pg-admin-index .todo-item {
+      display: block; border: 1px solid #e6e9f2; border-radius: 10px; padding: 12px 14px;
+      text-decoration: none; color: inherit; transition: border-color .15s, background .15s;
+    }
+    body.pg-admin-index .todo-item:hover { border-color: #4154f1; background: #f8f9ff; }
+    body.pg-admin-index .todo-item .num { font-size: 1.35rem; font-weight: 700; color: #012970; line-height: 1.1; }
+    body.pg-admin-index .todo-item .lbl { font-size: .8rem; color: #6c757d; margin-top: 4px; }
+    body.pg-admin-index .todo-item i { float: right; font-size: 1.15rem; }
+
+    /* ===== Lịch khởi hành sắp tới ===== */
+    body.pg-admin-index .sched-item { padding: 11px 0; border-bottom: 1px dashed #e6e9f2; }
+    body.pg-admin-index .sched-item:last-child { border-bottom: 0; padding-bottom: 0; }
+    body.pg-admin-index .sched-top { display: flex; justify-content: space-between; gap: 10px; }
+    body.pg-admin-index .sched-name { font-size: .875rem; font-weight: 600; color: #012970; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    body.pg-admin-index .sched-date { font-size: .8rem; color: #6c757d; white-space: nowrap; }
+    body.pg-admin-index .sched-seat { display: flex; align-items: center; gap: 10px; margin-top: 7px; font-size: .78rem; color: #6c757d; }
+    body.pg-admin-index .sched-seat .progress { flex: 1; height: 6px; }
+    body.pg-admin-index .sched-seat b { color: #212529; white-space: nowrap; }
+
+    body.pg-admin-index .kpi-delta .flat { color: #899bbd; font-weight: 700; }
+    body.pg-admin-index .kpi-sub { font-size: .78rem; color: #899bbd; margin-top: 2px; }
+
+    body.pg-admin-index .pay-sub { font-size: .72rem; margin-top: 3px; }
+    body.pg-admin-index .pay-PENDING  { color: #b25e00; }
+    body.pg-admin-index .pay-PAID     { color: #1e7e43; }
+    body.pg-admin-index .pay-REFUNDED { color: #5f6b7a; }
+
+    body.pg-admin-index .status-list { list-style: none; padding: 0; margin: 6px 0 0; }
+    body.pg-admin-index .status-list li { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px dashed #edf0f7; font-size: .85rem; }
+    body.pg-admin-index .status-list li:last-child { border-bottom: 0; }
+    body.pg-admin-index .status-dot { width: 10px; height: 10px; border-radius: 50%; flex: 0 0 10px; }
+    body.pg-admin-index .status-list .s-name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #444; }
+    body.pg-admin-index .status-list .s-count { font-weight: 700; color: #333; }
+
+    body.pg-admin-index .todo-item.hot { border-color: #ffd7a8; background: #fffaf3; }
+    body.pg-admin-index .todo-item .lbl small { display: block; color: #9aa3bd; margin-top: 2px; }
+
+    body.pg-admin-index .empty-row td { text-align: center; color: #899bbd; padding: 28px 0 !important; }
+
+    /* Khung chờ khi đang tải */
+    body.pg-admin-index .skeleton { color: transparent !important; background: linear-gradient(90deg, #eef0f5 25%, #f6f7fa 37%, #eef0f5 63%);
+      background-size: 400% 100%; animation: sk 1.2s ease infinite; border-radius: 6px; }
+    @keyframes sk { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+  

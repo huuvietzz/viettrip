@@ -1,0 +1,206 @@
+/* Trích từ admin/promotions.html — scope pg-admin-promotions */
+
+    /* ===== PAGINATION ===== */
+    body.pg-admin-promotions .custom-pagination-wrapper {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 2px 4px; flex-wrap: wrap; gap: 10px;
+    }
+    body.pg-admin-promotions .pagination-info { font-size: .82rem; color: #6c757d; white-space: nowrap; }
+    body.pg-admin-promotions .pagination-info span { font-weight: 600; color: #333; }
+    body.pg-admin-promotions .custom-pagination { display: flex; align-items: center; gap: 4px; list-style: none; margin: 0; padding: 0; }
+    body.pg-admin-promotions .custom-pagination .page-item { display: flex; }
+    body.pg-admin-promotions .custom-pagination .page-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 34px; height: 34px; padding: 0 10px;
+      font-size: .82rem; font-weight: 500; color: #4154f1;
+      background: #fff; border: 1.5px solid #c8cef7; border-radius: 6px;
+      cursor: pointer; transition: background .15s, border-color .15s; line-height: 1; user-select: none;
+    }
+    body.pg-admin-promotions .custom-pagination .page-btn:hover:not(.active):not(.disabled):not(.ellipsis) { background: #eef0fd; border-color: #4154f1; }
+    body.pg-admin-promotions .custom-pagination .page-btn.active {
+      background: #4154f1; border-color: #4154f1; color: #fff; font-weight: 700;
+      box-shadow: 0 2px 8px rgba(65, 84, 241, .25); pointer-events: none;
+    }
+    body.pg-admin-promotions .custom-pagination .page-btn.disabled { color: #b8bfd8; border-color: #e6e9f5; background: #f7f8fc; pointer-events: none; }
+    body.pg-admin-promotions .custom-pagination .page-btn.ellipsis { border: none; background: transparent; color: #9aa0bc; pointer-events: none; min-width: 24px; }
+
+    /* ===== LOADING OVERLAY ===== */
+    body.pg-admin-promotions .table-wrapper { position: relative; }
+    body.pg-admin-promotions #tableLoadingOverlay {
+      display: none; position: absolute; inset: 0;
+      background: rgba(255, 255, 255, .7); z-index: 10;
+      align-items: center; justify-content: center;
+    }
+    body.pg-admin-promotions #tableLoadingOverlay.show { display: flex; }
+
+    /* ===== MÃ KHUYẾN MÃI (giống phiếu giảm giá) ===== */
+    body.pg-admin-promotions .promo-code {
+      display: inline-block; padding: 2px 8px; border-radius: 4px; white-space: nowrap;
+      font-family: monospace; font-size: .85rem; font-weight: 700; letter-spacing: .03em;
+      color: #4154f1; background: #eef0fd;
+    }
+    body.pg-admin-promotions .promo-code.is-off { color: #6c757d; background: #f1f3f9; }
+    body.pg-admin-promotions .code-text {
+      background: #f1f3f9; color: #5a6a85; padding: 2px 6px;
+      border-radius: 4px; font-size: .8rem; font-family: monospace; white-space: nowrap;
+    }
+
+    /* Tên + mô tả: tối đa 2 dòng */
+    body.pg-admin-promotions .promo-name {
+      display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
+      overflow: hidden; overflow-wrap: anywhere; max-width: 260px; line-height: 1.35; font-weight: 600; color: #212529;
+    }
+    body.pg-admin-promotions .promo-desc {
+      display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; line-clamp: 1;
+      overflow: hidden; max-width: 260px; font-size: .78rem; color: #6c757d; margin-top: 2px;
+    }
+
+    /* ===== MỨC GIẢM ===== */
+    body.pg-admin-promotions .discount-main { font-weight: 700; color: #dc3545; white-space: nowrap; }
+    body.pg-admin-promotions .sub-text { font-size: .78rem; color: #6c757d; white-space: nowrap; }
+    body.pg-admin-promotions .date-main { font-weight: 600; color: #212529; white-space: nowrap; font-size: .85rem; }
+
+    /* ===== LƯỢT DÙNG ===== */
+    body.pg-admin-promotions .usage-text { font-size: .85rem; white-space: nowrap; }
+
+    /* ===== LOẠI GIẢM ===== */
+    body.pg-admin-promotions .type-badge { display: inline-block; padding: 2px 8px; border-radius: 5px; font-size: .78rem; font-weight: 600; white-space: nowrap; }
+    body.pg-admin-promotions .type-percent { background: #f1eafd; color: #6f42c1; }   /* Phần trăm: tím */
+    body.pg-admin-promotions .type-fixed   { background: #fff4d6; color: #a86b00; }   /* Cố định: vàng */
+    body.pg-admin-promotions .value-main   { color: #212529; white-space: nowrap; }
+
+    /* ===== CÔNG TẮC TRẠNG THÁI (giống trang Quản lý tour) ===== */
+    body.pg-admin-promotions .status-switch { position: relative; display: inline-block; width: 52px; height: 28px; vertical-align: middle; }
+    body.pg-admin-promotions .status-switch input { position: absolute; opacity: 0; width: 0; height: 0; }
+    body.pg-admin-promotions .status-switch .slider { position: absolute; inset: 0; cursor: pointer; background: #cfd4dc; border-radius: 999px; transition: background .2s; }
+    body.pg-admin-promotions .status-switch .slider::before {
+      content: ""; position: absolute; left: 3px; top: 3px;
+      width: 22px; height: 22px; border-radius: 50%; background: #fff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .25);
+      background-repeat: no-repeat; background-position: center; background-size: 14px;
+      transition: transform .2s;
+    }
+    body.pg-admin-promotions .status-switch input:checked + .slider { background: #1e9e4a; }
+    body.pg-admin-promotions .status-switch input:checked + .slider::before {
+      transform: translateX(24px);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='%231e9e4a'/%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-4.8' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    }
+    body.pg-admin-promotions .status-switch input:focus-visible + .slider { outline: 2px solid #4154f1; outline-offset: 2px; }
+    body.pg-admin-promotions .status-switch input:disabled + .slider { opacity: .6; cursor: progress; }
+
+    /* ===== TOUR ÁP DỤNG ===== */
+    body.pg-admin-promotions .apply-all  { font-size: .8rem; color: #1e7e43; white-space: nowrap; }
+    body.pg-admin-promotions .apply-some { font-size: .8rem; color: #4154f1; white-space: nowrap; cursor: help; border-bottom: 1px dotted currentColor; }
+
+    /* ===== BADGE TRẠNG THÁI ===== */
+    body.pg-admin-promotions .st-badge {
+      display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+      padding: 3px 10px; border-radius: 999px; font-size: .78rem; font-weight: 600;
+    }
+    body.pg-admin-promotions .st-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    body.pg-admin-promotions .st-running  { background: #e7f6ec; color: #1e7e43; }
+    body.pg-admin-promotions .st-inactive { background: #fdecee; color: #c12a3a; }
+
+    /* ===== NÚT LỌC + CHIP BỘ LỌC ===== */
+    body.pg-admin-promotions .btn-filter { position: relative; height: 31px; width: 38px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+    body.pg-admin-promotions .btn-filter .filter-count {
+      position: absolute; top: -7px; right: -7px; font-size: .68rem; min-width: 18px;
+      padding: 2px 5px; border-radius: 10px;
+    }
+    body.pg-admin-promotions .active-filter-bar {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+      padding: 10px 2px; border-top: 1px solid #ebeef4; font-size: .85rem; color: #555;
+    }
+    body.pg-admin-promotions .filter-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #eef0fd; color: #4154f1; border: 1px solid #d5dafb;
+      border-radius: 6px; padding: 2px 4px 2px 10px; font-size: .8rem;
+    }
+    body.pg-admin-promotions .filter-chip button { border: 0; background: none; color: inherit; padding: 0 4px; line-height: 1; }
+    body.pg-admin-promotions .filter-chip button:hover { color: #dc3545; }
+    body.pg-admin-promotions .btn-clear-all { border: 0; background: none; color: #6c757d; margin-left: auto; padding: 2px 6px; }
+    body.pg-admin-promotions .btn-clear-all:hover { color: #dc3545; }
+
+    /* ===== Ô CHỌN CÓ TÌM KIẾM (Choices.js) — giống form-select của Bootstrap ===== */
+    body.pg-admin-promotions .modal .choices { margin-bottom: 0; }
+    body.pg-admin-promotions .modal .choices__inner {
+      min-height: 38px; padding: 4px 10px; background: #fff;
+      border: 1px solid #dee2e6; border-radius: .375rem; font-size: 1rem;
+    }
+    body.pg-admin-promotions .modal .choices.is-disabled .choices__inner { background: #e9ecef; }
+    body.pg-admin-promotions .modal .choices.is-focused .choices__inner,
+    body.pg-admin-promotions .modal .choices.is-open .choices__inner { border-color: #86b7fe; box-shadow: 0 0 0 .25rem rgba(13, 110, 253, .15); }
+    body.pg-admin-promotions .modal .choices__list--single { padding: 4px 16px 4px 2px; }
+    body.pg-admin-promotions .modal .choices__placeholder { opacity: 1; color: #6c757d; }
+    body.pg-admin-promotions .modal .choices__list--dropdown, body.pg-admin-promotions .modal .choices__list[aria-expanded] {
+      border-radius: .375rem; box-shadow: 0 6px 20px rgba(0, 0, 0, .1); z-index: 20;
+    }
+    body.pg-admin-promotions .modal .choices__list--dropdown .choices__item--selectable.is-highlighted { background: #eef0fd; }
+    body.pg-admin-promotions .modal .choices__input--cloned { font-size: .95rem; }
+    body.pg-admin-promotions .modal .choices[data-type*=select-one] .choices__button { opacity: .5; margin-right: 22px; }
+    body.pg-admin-promotions .modal .choices[data-type*=select-one] .choices__button:hover { opacity: 1; }
+    body.pg-admin-promotions .modal .is-invalid-choices .choices__inner { border-color: #dc3545; }
+    /* Chọn nhiều tour: thẻ tour màu chủ đạo */
+    body.pg-admin-promotions .modal .choices__list--multiple .choices__item {
+      background: #eef0fd; border: 1px solid #d5dafb; color: #4154f1; border-radius: 5px; font-size: .82rem;
+    }
+    body.pg-admin-promotions .modal .choices[data-type*=select-multiple] .choices__button {
+      border-left: 1px solid #c8cef7; filter: invert(30%) sepia(90%) saturate(3000%) hue-rotate(225deg);
+    }
+    body.pg-admin-promotions .modal .choices__input { background: transparent; margin-bottom: 0; }
+
+    /* ===== SẮP XẾP THEO CỘT ===== */
+    body.pg-admin-promotions .sort-btn {
+      border: 0; background: none; padding: 0; font: inherit; font-weight: inherit; color: inherit;
+      display: inline-flex; align-items: center; gap: 4px; cursor: pointer; white-space: nowrap;
+    }
+    body.pg-admin-promotions .sort-btn:hover { color: #4154f1; }
+    body.pg-admin-promotions .sort-btn:focus-visible { outline: 2px solid #4154f1; outline-offset: 2px; border-radius: 4px; }
+    body.pg-admin-promotions .sort-btn .sort-icon { font-size: .8rem; color: #adb5bd; opacity: 0; transition: opacity .15s; }
+    body.pg-admin-promotions .sort-btn:hover .sort-icon { opacity: .6; }
+    body.pg-admin-promotions .sort-btn.sort-active { color: #4154f1; }
+    body.pg-admin-promotions .sort-btn.sort-active .sort-icon { opacity: 1; color: #4154f1; font-size: 1rem; }
+
+    body.pg-admin-promotions #promotionTable th { white-space: nowrap; }
+
+    /* ===== FORM THÊM / SỬA ===== */
+    body.pg-admin-promotions .form-label .req { color: #dc3545; }
+    body.pg-admin-promotions .field-hint { font-size: .78rem; color: #6c757d; margin-top: 4px; }
+    body.pg-admin-promotions .section-label {
+      font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+      color: #8a94a6; margin: 6px 0 -4px;
+    }
+    body.pg-admin-promotions #formCode { text-transform: uppercase; }
+    body.pg-admin-promotions #formCode::placeholder { text-transform: none; }
+    body.pg-admin-promotions .type-switch .btn { min-width: 150px; }
+
+    /* ===== FORM CHIA MỤC (dùng chung cho Thêm / Sửa / Xem) ===== */
+    body.pg-admin-promotions .form-section { border: 1px solid #e6e9f2; border-radius: 10px; padding: 14px 16px 16px; }
+    body.pg-admin-promotions .form-section + .form-section { margin-top: 14px; }
+    body.pg-admin-promotions .form-section-title {
+      display: flex; align-items: center; gap: 8px; margin-bottom: 12px;
+      font-size: .95rem; font-weight: 700; color: #212529;
+    }
+    body.pg-admin-promotions .readonly-box {
+      min-height: 38px; padding: 6px 12px; border-radius: .375rem;
+      background: #f4f6fa; border: 1px dashed #d3d9e4; color: #333; font-weight: 600;
+      display: flex; align-items: center;
+    }
+    body.pg-admin-promotions .active-field { display: flex; align-items: center; min-height: 38px; margin: 0; }
+    body.pg-admin-promotions .active-field .form-check-input { width: 2.6em; height: 1.35em; cursor: pointer; }
+
+    /* Chế độ XEM: ô nhập trông như chữ thường, ẩn những gì chỉ dùng khi nhập */
+    body.pg-admin-promotions #formModal.is-view .form-control:disabled,
+    body.pg-admin-promotions #formModal.is-view .form-select:disabled,
+    body.pg-admin-promotions #formModal.is-view .input-group-text { background: #f8f9fc; color: #212529; opacity: 1; }
+    body.pg-admin-promotions #formModal.is-view .field-hint,
+    body.pg-admin-promotions #formModal.is-view .req { display: none !important; }
+    body.pg-admin-promotions #formModal.is-view .btn-check:disabled + .btn { opacity: 1; }
+    body.pg-admin-promotions #formModal.is-view .btn-check:not(:checked):disabled + .btn { opacity: .45; }
+    body.pg-admin-promotions #formModal.is-view .active-field .form-check-input:disabled { opacity: 1; cursor: default; }
+
+    /* Lịch chọn ngày giờ (flatpickr, 24h) nằm trong modal */
+    body.pg-admin-promotions .flatpickr-wrapper { display: block; }
+    body.pg-admin-promotions .flatpickr-calendar.static { z-index: 30; }
+    body.pg-admin-promotions .flatpickr-input[readonly]:not(:disabled) { background: #fff; cursor: pointer; }
+  

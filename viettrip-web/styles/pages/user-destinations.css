@@ -1,0 +1,46 @@
+/* Trích từ user/destinations.html — scope pg-user-destinations */
+
+    /* Các class "ds-" chỉ dùng cho trang này; thẻ điểm đến dùng lại class của template (destination-tile…) */
+    body.pg-user-destinations .ds-toolbar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+      margin-bottom: 28px;
+    }
+    body.pg-user-destinations .ds-count { margin: 0; font-size: 15px; color: #6b7385; }
+    body.pg-user-destinations .ds-count b { color: var(--accent-color, #0a5bd3); }
+    body.pg-user-destinations .ds-search {
+      display: flex; align-items: center; gap: 10px; min-width: 300px;
+      padding: 10px 18px; border: 1px solid #e6e9f0; border-radius: 999px; background: #fff; color: #6b7385;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    body.pg-user-destinations .ds-search:focus-within { border-color: var(--accent-color, #0a5bd3); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-color, #0a5bd3) 12%, transparent); }
+    body.pg-user-destinations .ds-search input { border: 0; outline: 0; flex: 1; min-width: 0; background: none; font-size: 15px; color: #1d2433; }
+    body.pg-user-destinations .ds-search button { border: 0; background: none; padding: 0; color: #9aa3b5; display: none; }
+    body.pg-user-destinations .ds-search button:hover { color: #d6262c; }
+    @media (max-width: 575.98px) { body.pg-user-destinations .ds-search { min-width: 0; width: 100%; } }
+
+    /* Mô tả điểm đến: tối đa 3 dòng */
+    body.pg-user-destinations .destination-info p {
+      display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden;
+    }
+    body.pg-user-destinations .ds-explore { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+    body.pg-user-destinations .destination-tile:hover .ds-explore i { transform: translateX(4px); }
+    body.pg-user-destinations .ds-explore i { transition: transform .2s; }
+
+    /* Ảnh trống / ảnh lỗi */
+    body.pg-user-destinations .ds-noimg {
+      width: 100%; aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #dfe8f7, #eef2f9); color: #9aa3b5; font-size: 3rem;
+    }
+
+    /* Khung chờ tải (skeleton) */
+    body.pg-user-destinations .ds-skeleton { aspect-ratio: 4 / 3; border-radius: 16px; background: #eef1f6; position: relative; overflow: hidden; }
+    body.pg-user-destinations .ds-skeleton::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .6), transparent);
+      transform: translateX(-100%); animation: dsShimmer 1.2s infinite;
+    }
+    @keyframes dsShimmer { to { transform: translateX(100%); } }
+
+    body.pg-user-destinations .ds-state { text-align: center; padding: 60px 20px; color: #6b7385; }
+    body.pg-user-destinations .ds-state i { font-size: 2.6rem; display: block; margin-bottom: 10px; opacity: .5; }
+  

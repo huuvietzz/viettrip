@@ -1,0 +1,241 @@
+/* Trích từ user/index.html — scope pg-user-index */
+
+    /* Bổ sung nhỏ cho dữ liệu thật (class "hp-" chỉ dùng ở trang chủ) */
+    body.pg-user-index .hp-noimg {
+      width: 100%; height: 100%; min-height: 220px; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #dfe8f7, #eef2f9); color: #9aa3b5; font-size: 3rem;
+    }
+    body.pg-user-index .hp-state { text-align: center; padding: 40px 20px; color: #6b7385; }
+    body.pg-user-index .featured-destination .description, body.pg-user-index .compact-destination .brief {
+      display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden;
+    }
+
+    /* =========================================================
+       HERO ẢNH TĨNH + KHUNG TÌM TOUR (giống Vietravel)
+       Đổi ảnh nền: sửa --hp-hero-img
+       ========================================================= */
+    body.pg-user-index .hp-wrap { max-width: 1640px; margin: 0 auto; padding: 0 24px; }
+    body.pg-user-index .hp-hero {
+      --hp-hero-img: url("/assets/img/travel/hero-ha-long.webp");
+      position: relative; min-height: 600px; display: flex; align-items: flex-end;
+      padding-bottom: 120px;   /* chừa chỗ cho khung tìm kiếm đè lên mép dưới ảnh */
+      /* lớp tối dần về phía dưới-trái để chữ trắng luôn đọc được, ảnh sáng cỡ nào cũng vậy */
+      background: linear-gradient(to top, rgba(0, 0, 0, .55), rgba(0, 0, 0, .05) 60%),
+      var(--hp-hero-img) center / cover no-repeat, #26425e;
+    }
+    body.pg-user-index .hp-hero > .hp-wrap { width: 100%; }   /* hero là flex → thiếu dòng này khung chữ co lại và bị căn giữa, lệch khung tìm kiếm */
+    body.pg-user-index .hp-hero-title {
+      color: #fff; font-size: clamp(34px, 5vw, 64px); font-weight: 700; line-height: 1.15; margin: 0 0 12px;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, .35); max-width: 900px;
+    }
+    body.pg-user-index .hp-hero-sub { color: #fff; font-size: clamp(16px, 1.6vw, 20px); margin: 0; max-width: 720px; opacity: .95; text-shadow: 0 1px 8px rgba(0, 0, 0, .4); }
+
+    body.pg-user-index .hp-search-wrap { position: relative; z-index: 5; margin-top: -60px; margin-bottom: 20px; }   /* z-index: menu xổ xuống đè lên khu bên dưới */
+    body.pg-user-index .hp-search {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 16px; align-items: center;
+      background: #fff; border-radius: 24px; padding: 22px;
+      box-shadow: 0 16px 40px rgba(16, 24, 40, .12);
+    }
+    body.pg-user-index .hp-field {
+      display: flex; align-items: center; gap: 14px; min-width: 0; margin: 0; cursor: pointer;
+      background: var(--tl-bg); border: 1px solid transparent; border-radius: 999px; padding: 10px 22px 10px 12px;
+      transition: border-color .15s, background .15s;
+    }
+    body.pg-user-index .hp-field:hover { border-color: color-mix(in srgb, var(--tl-primary) 40%, #fff); }
+    body.pg-user-index .hp-field:focus-within { border-color: var(--tl-primary); background: #fff; }
+    body.pg-user-index .hp-field-icon {
+      flex: 0 0 auto; width: 46px; height: 46px; border-radius: 50%; background: #fff;
+      display: flex; align-items: center; justify-content: center; color: var(--tl-text); font-size: 20px;
+    }
+    body.pg-user-index .hp-field-body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    body.pg-user-index .hp-field-label { font-size: 14px; color: var(--tl-muted); line-height: 1.2; }
+    /* Combobox / lịch (search-controls.css) trong ô: chữ to đậm màu chủ đạo, menu thả ngay dưới ô */
+    body.pg-user-index .hp-field .tl-dd--bar .tl-dd-toggle { font-size: 19px; }
+    body.pg-user-index .hp-field .tl-dd--bar .tl-dd-toggle > i { font-size: 1rem; color: var(--tl-muted); }
+    body.pg-user-index .hp-field .tl-dd--bar .tl-dd-menu { left: -72px; top: calc(100% + 22px); min-width: calc(100% + 94px); }   /* mép trái thẳng mép ô */
+    body.pg-user-index .hp-field .tl-dd--date .tl-dd-menu.tl-dp { left: -72px; }
+    body.pg-user-index .hp-search-btn {
+      border: 0; border-radius: 999px; background: var(--tl-primary); color: #fff; height: 66px; padding: 0 44px;
+      font-size: 18px; font-weight: 600; white-space: nowrap; display: inline-flex; align-items: center; gap: 10px;
+      transition: filter .15s, box-shadow .15s;
+    }
+    body.pg-user-index .hp-search-btn:hover { filter: brightness(.92); box-shadow: 0 6px 16px color-mix(in srgb, var(--tl-primary) 35%, transparent); }
+
+    @media (max-width: 1199.98px) {
+      body.pg-user-index .hp-search { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      body.pg-user-index .hp-search-btn { grid-column: 1 / -1; justify-content: center; height: 56px; }
+    }
+    @media (max-width: 767.98px) {
+      body.pg-user-index .hp-hero { min-height: 460px; padding-bottom: 110px; }
+      body.pg-user-index .hp-search { grid-template-columns: 1fr; padding: 16px; gap: 12px; }
+      body.pg-user-index .hp-search-wrap { padding: 0 12px; margin-top: -60px; }
+      body.pg-user-index .hp-field .tl-dd--bar .tl-dd-toggle { font-size: 17px; }
+      body.pg-user-index .hp-wrap { padding: 0 12px; }
+    }
+
+    /* =========================================================
+       TOUR TRỌN GÓI (giống Vietravel): tab danh mục + băng chuyền thẻ tour
+       Thẻ tour: assets/css/tour-card.css + assets/js/tour-card.js (y hệt tours.html)
+       ========================================================= */
+    body.pg-user-index .hp-pkg { padding: 60px 0; }
+    body.pg-user-index .hp-pkg-wrap { max-width: 1640px; margin: 0 auto; padding: 0 24px; }
+    body.pg-user-index .hp-pkg-box { background: #eef5fd; border-radius: 28px; padding: 40px 36px 30px; }
+    body.pg-user-index .hp-pkg-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-bottom: 26px; }
+    body.pg-user-index .hp-pkg-head h2 { font-size: 36px; font-weight: 700; color: var(--tl-text); margin: 0 0 8px; }
+    body.pg-user-index .hp-pkg-head p { margin: 0; color: var(--tl-muted); font-size: 17px; }
+
+    /* Nút "Xem thêm →" viền bo tròn, mũi tên trong vòng tròn đặc */
+    body.pg-user-index .hp-more-btn {
+      flex: 0 0 auto; display: inline-flex; align-items: center; gap: 14px;
+      padding: 6px 6px 6px 22px; border: 1.5px solid var(--tl-primary); border-radius: 999px;
+      color: var(--tl-primary); font-weight: 600; font-size: 16px; background: #fff; transition: background .15s, color .15s;
+      text-decoration: none;
+    }
+    body.pg-user-index .hp-more-btn span {
+      width: 38px; height: 38px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+      background: var(--tl-primary); color: #fff; font-size: 18px;
+    }
+    body.pg-user-index .hp-more-btn:hover { background: var(--tl-primary); color: #fff; }
+    body.pg-user-index .hp-more-btn:hover span { background: #fff; color: var(--tl-primary); }
+
+    /* Tab danh mục: viên thuốc, đang chọn → nền đậm chữ trắng; hẹp thì cuộn ngang thay vì xuống dòng */
+    body.pg-user-index .hp-pkg-tabs { display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; padding: 2px 2px 6px; margin-bottom: 22px; }
+    body.pg-user-index .hp-pkg-tabs::-webkit-scrollbar { display: none; }
+    body.pg-user-index .hp-pkg-tab {
+      flex: 0 0 auto; border: 1px solid #d9dee8; background: #fff; color: var(--tl-text);
+      border-radius: 999px; padding: 10px 24px; font-size: 16px; white-space: nowrap; transition: background .15s, color .15s, border-color .15s;
+    }
+    body.pg-user-index .hp-pkg-tab:hover { border-color: var(--tl-primary); color: var(--tl-primary); }
+    body.pg-user-index .hp-pkg-tab.active { background: var(--tl-text); border-color: var(--tl-text); color: #fff; }
+    body.pg-user-index .hp-pkg-tab:focus-visible { outline: 2px solid var(--tl-primary); outline-offset: 2px; }
+
+    /* Nút ‹ › cho dãy tab (người dùng chuột không vuốt ngang được như touchpad).
+       Mỗi nút là 1 dải mờ dần cùng màu nền khung (#eef5fd) + vòng tròn trắng: tab bị che mờ dần → biết còn tab phía đó.
+       Hết tab phía nào thì ẩn nút phía đó; không tràn (màn rộng) thì ẩn cả 2. */
+    body.pg-user-index .hp-pkg-tabs-wrap { position: relative; margin-bottom: 22px; }
+    body.pg-user-index .hp-pkg-tabs-wrap .hp-pkg-tabs { margin-bottom: 0; }
+    body.pg-user-index .hp-tabs-nav {
+      position: absolute; top: 0; bottom: 4px; z-index: 2; width: 78px; border: 0; padding: 0;
+      display: flex; align-items: center; transition: opacity .15s;
+    }
+    body.pg-user-index .hp-tabs-nav.prev { left: 0; justify-content: flex-start; background: linear-gradient(to right, #eef5fd 55%, rgba(238, 245, 253, 0)); }
+    body.pg-user-index .hp-tabs-nav.next { right: 0; justify-content: flex-end; background: linear-gradient(to left, #eef5fd 55%, rgba(238, 245, 253, 0)); }
+    body.pg-user-index .hp-tabs-nav span {
+      width: 40px; height: 40px; border-radius: 50%; background: #fff; color: var(--tl-text); font-size: 16px;
+      display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 10px rgba(16, 24, 40, .16);
+      transition: background .15s, color .15s;
+    }
+    body.pg-user-index .hp-tabs-nav:hover span { background: var(--tl-primary); color: #fff; }
+    body.pg-user-index .hp-tabs-nav:focus-visible { outline: none; }
+    body.pg-user-index .hp-tabs-nav:focus-visible span { outline: 2px solid var(--tl-primary); outline-offset: 2px; }
+    body.pg-user-index .hp-tabs-nav.is-hidden { opacity: 0; pointer-events: none; }
+    @media (max-width: 575.98px) { body.pg-user-index .hp-tabs-nav { display: none; } }   /* điện thoại: vuốt */
+
+    /* Băng chuyền: cuộn ngang, mỗi lần dừng đúng mép 1 thẻ */
+    body.pg-user-index .hp-pkg-carousel { position: relative; }
+    body.pg-user-index .hp-pkg-track {
+      display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+      scrollbar-width: none; padding: 10px 2px 18px;   /* chừa chỗ cho thẻ nổi lên + bóng khi rê chuột */
+      scroll-padding-inline: 2px;   /* thẻ dừng sát mép padding; thiếu dòng này lúc đầu scrollLeft = 2 → nút ‹ hiện sai */
+    }
+    body.pg-user-index .hp-pkg-track::-webkit-scrollbar { display: none; }
+    body.pg-user-index .hp-pkg-item { flex: 0 0 calc((100% - 3 * 24px) / 4); scroll-snap-align: start; min-width: 0; }   /* 4 thẻ / màn */
+    @media (max-width: 1199.98px) { body.pg-user-index .hp-pkg-item { flex-basis: calc((100% - 2 * 24px) / 3); } }
+    @media (max-width: 991.98px)  { body.pg-user-index .hp-pkg-item { flex-basis: calc((100% - 24px) / 2); } }
+    @media (max-width: 575.98px)  {
+      body.pg-user-index .hp-pkg-item { flex-basis: 86%; }   /* thấy mép thẻ sau → biết còn vuốt được */
+      body.pg-user-index .hp-pkg-box { padding: 28px 16px 20px; border-radius: 20px; }
+      body.pg-user-index .hp-pkg-wrap { padding: 0 12px; }
+      body.pg-user-index .hp-pkg-head { flex-direction: column; }
+      body.pg-user-index .hp-pkg-head h2 { font-size: 26px; }
+    }
+    body.pg-user-index .hp-pkg-item .tl-skel { height: 470px; }
+
+    /* Nút ‹ › 2 bên băng chuyền, ngang giữa phần ảnh; hết thẻ phía nào thì ẩn nút phía đó */
+    body.pg-user-index .hp-car-nav {
+      position: absolute; top: 150px; z-index: 5; width: 46px; height: 46px; border-radius: 50%;
+      border: 0; background: #fff; color: var(--tl-text); font-size: 18px;
+      display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(16, 24, 40, .18);
+      transition: opacity .15s, background .15s, color .15s;
+    }
+    body.pg-user-index .hp-car-nav.prev { left: -18px; }
+    body.pg-user-index .hp-car-nav.next { right: -18px; }
+    body.pg-user-index .hp-car-nav:hover { background: var(--tl-primary); color: #fff; }
+    body.pg-user-index .hp-car-nav.is-hidden { opacity: 0; pointer-events: none; }
+    @media (max-width: 575.98px) { body.pg-user-index .hp-car-nav { display: none; } }   /* điện thoại: vuốt */
+
+    body.pg-user-index .hp-pkg-empty {
+      flex: 1; text-align: center; padding: 60px 20px; background: #fff; border-radius: 16px; color: var(--tl-muted);
+    }
+    body.pg-user-index .hp-pkg-empty i { display: block; font-size: 2.4rem; opacity: .5; margin-bottom: 8px; }
+
+    /* Tìm kiếm nổi bật: viên thuốc xanh nhạt, chữ in hoa; rê chuột → nền đậm chữ trắng */
+    body.pg-user-index .hp-hot { display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap; margin-top: 8px; }
+    body.pg-user-index .hp-hot-label { font-size: 16px; color: var(--tl-text); text-transform: uppercase; white-space: nowrap; }
+    body.pg-user-index .hp-hot-list { display: flex; flex-wrap: wrap; gap: 12px; }
+    body.pg-user-index .hp-hot-list a {
+      padding: 10px 20px; border-radius: 999px; background: color-mix(in srgb, var(--tl-primary) 14%, #fff);
+      color: var(--tl-primary); font-size: 15px; font-weight: 500; text-transform: uppercase; letter-spacing: .3px;
+      text-decoration: none; white-space: nowrap; transition: background .15s, color .15s;
+    }
+    body.pg-user-index .hp-hot-list a:hover, body.pg-user-index .hp-hot-list a:focus-visible { background: var(--tl-primary); color: #fff; }
+    @media (max-width: 575.98px) {
+      /* điện thoại: 1 hàng vuốt ngang thay vì nhiều hàng chiếm chỗ */
+      body.pg-user-index .hp-hot-list { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; width: 100%; padding-bottom: 2px; }
+      body.pg-user-index .hp-hot-list::-webkit-scrollbar { display: none; }
+      body.pg-user-index .hp-hot-list a { padding: 8px 16px; font-size: 14px; }
+    }
+
+    /* =========================================================
+       ƯU ĐÃI (GET /api/public/promotions): băng chuyền phiếu giảm giá, cùng kiểu phiếu ở trang cá nhân
+       ========================================================= */
+    body.pg-user-index .hp-promo { padding: 0 0 60px; }
+    body.pg-user-index .hp-promo-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 18px; }
+    body.pg-user-index .hp-promo-head h2 { font-size: 32px; font-weight: 700; color: var(--tl-text); margin: 0 0 6px; }
+    body.pg-user-index .hp-promo-head p { margin: 0; color: var(--tl-muted); font-size: 16px; }
+    body.pg-user-index .hp-promo-carousel { position: relative; }
+    body.pg-user-index .hp-promo-track {
+      display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+      scrollbar-width: none; padding: 6px 2px 14px; scroll-padding-inline: 2px;
+    }
+    body.pg-user-index .hp-promo-track::-webkit-scrollbar { display: none; }
+    body.pg-user-index .hp-promo-item { flex: 0 0 calc((100% - 2 * 20px) / 3); scroll-snap-align: start; min-width: 0; display: flex; }
+    @media (max-width: 1199.98px) { body.pg-user-index .hp-promo-item { flex-basis: calc((100% - 20px) / 2); } }
+    @media (max-width: 767.98px)  {
+      body.pg-user-index .hp-promo-item { flex-basis: 88%; }
+      body.pg-user-index .hp-promo-head { flex-direction: column; align-items: flex-start; }
+      body.pg-user-index .hp-promo-head h2 { font-size: 24px; }
+    }
+    body.pg-user-index .hp-promo .hp-car-nav { top: 50%; transform: translateY(-50%); }
+
+    /* Phiếu: khối màu trái (mép răng cưa) + nội dung phải */
+    body.pg-user-index .hp-voucher {
+      flex: 1; display: flex; min-height: 148px; background: #fff; border-radius: 14px; overflow: hidden;
+      box-shadow: 0 2px 14px rgba(16, 24, 40, .08);
+    }
+    body.pg-user-index .hp-voucher-left {
+      flex: 0 0 120px; padding: 14px 16px 14px 10px; color: #fff; background: var(--tl-primary);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+      -webkit-mask: radial-gradient(5px at right, #0000 97%, #000) right / 100% 14px repeat-y;
+      mask: radial-gradient(5px at right, #0000 97%, #000) right / 100% 14px repeat-y;
+    }
+    body.pg-user-index .hp-voucher-value { font-size: 28px; font-weight: 800; line-height: 1.1; letter-spacing: -.5px; }
+    body.pg-user-index .hp-voucher-unit { font-size: 12px; font-weight: 700; letter-spacing: .04em; margin-top: 4px; opacity: .9; }
+    body.pg-user-index .hp-voucher-body { flex: 1; min-width: 0; padding: 14px 16px; display: flex; flex-direction: column; justify-content: center; gap: 7px; }
+    body.pg-user-index .hp-voucher-name {
+      font-weight: 700; font-size: 16px; line-height: 1.35; color: var(--tl-text);
+      display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+    }
+    body.pg-user-index .hp-voucher-code-row { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--tl-muted); }
+    body.pg-user-index .hp-voucher-code {
+      font-family: monospace; font-weight: 700; font-size: 14px; letter-spacing: .04em;
+      padding: 2px 9px; border: 1px dashed #c7ced8; border-radius: 6px; color: var(--tl-primary);
+      max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    body.pg-user-index .hp-voucher-copy { border: 0; background: none; padding: 2px 4px; color: var(--tl-muted); font-size: 16px; line-height: 1; }
+    body.pg-user-index .hp-voucher-copy:hover { color: var(--tl-primary); }
+    body.pg-user-index .hp-voucher-copy.copied { color: #198754; }
+    body.pg-user-index .hp-voucher-meta { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: #495057; }
+    body.pg-user-index .hp-voucher-meta i { color: var(--tl-primary); font-size: 15px; }
+    body.pg-user-index .hp-voucher-meta.soon { color: #dc3545; }
+  

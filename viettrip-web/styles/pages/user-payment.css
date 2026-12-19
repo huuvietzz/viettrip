@@ -1,0 +1,169 @@
+/* Trích từ user/payment.html — scope pg-user-payment */
+
+        /* =========================================================
+           THANH TOÁN — cùng giao diện với booking.html (class "bk-"), biến màu --tl-*: tour-card.css
+           ========================================================= */
+        body.pg-user-payment.booking-page { background: var(--tl-bg); color: var(--tl-text); }
+        body.pg-user-payment .bk-wrap { max-width: 1640px; margin: 0 auto; padding: 0 24px; }
+        @media (max-width: 575.98px) { body.pg-user-payment .bk-wrap { padding: 0 12px; } }
+        body.pg-user-payment .booking-page a { text-decoration: none; }
+
+        /* ---------- Header: logo | các bước | tài khoản ---------- */
+        body.pg-user-payment .bk-header { background: #fff; box-shadow: 0 2px 12px rgba(16, 24, 40, .05); }
+        body.pg-user-payment .bk-header .bk-wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 92px; }
+        body.pg-user-payment .bk-logo img { height: 56px; }
+        body.pg-user-payment .bk-steps { display: flex; align-items: center; gap: 14px 22px; flex-wrap: wrap; margin-left: auto; }
+        body.pg-user-payment .bk-step { display: inline-flex; align-items: center; gap: 10px; color: var(--tl-muted); font-size: 15px; white-space: nowrap; }
+        body.pg-user-payment .bk-step b {
+            width: 30px; height: 30px; border-radius: 50%; background: #6b7385; color: #fff; font-size: 12px;
+            display: inline-flex; align-items: center; justify-content: center;
+        }
+        body.pg-user-payment .bk-step.done { color: #16a34a; }
+        body.pg-user-payment .bk-step.done b { background: #16a34a; }
+        body.pg-user-payment .bk-step.active { color: var(--tl-primary); font-weight: 500; }
+        body.pg-user-payment .bk-step.active b { background: var(--tl-primary); }
+        body.pg-user-payment .bk-step.fail { color: #e0252b; font-weight: 500; }
+        body.pg-user-payment .bk-step.fail b { background: #e0252b; }
+        body.pg-user-payment .bk-step-sep { color: var(--tl-muted); }
+        body.pg-user-payment .bk-header .btn-getstarted { margin-left: 12px; }
+        @media (max-width: 991.98px) { body.pg-user-payment .bk-steps { display: none; } }
+
+        /* ---------- Bố cục ---------- */
+        body.pg-user-payment .bk-main { padding: 40px 0 70px; }
+        body.pg-user-payment .bk-title { font-size: clamp(24px, 2.1vw, 30px); font-weight: 700; margin: 0 0 8px; }
+        body.pg-user-payment .bk-sub { color: var(--tl-muted); font-size: 15px; margin: 0 0 28px; }
+        body.pg-user-payment .bk-card { background: #fff; border-radius: 24px; padding: 30px; margin-bottom: 24px; }
+        body.pg-user-payment .bk-card > h2 { font-size: 21px; font-weight: 700; margin: 0 0 20px; }
+        @media (max-width: 575.98px) { body.pg-user-payment .bk-card { padding: 22px 16px; border-radius: 18px; } }
+
+        body.pg-user-payment .bk-btn { border: 0; border-radius: 999px; background: var(--tl-primary); color: #fff; font-weight: 600; padding: 13px 30px; font-size: 14px; }
+        body.pg-user-payment .bk-btn:hover { filter: brightness(.93); color: #fff; }
+        body.pg-user-payment .bk-btn-ghost { background: var(--tl-bg); color: var(--tl-text); }
+        body.pg-user-payment .bk-btn-ghost:hover { color: var(--tl-text); }
+
+        /* ---------- Hạn thanh toán + đếm ngược ---------- */
+        body.pg-user-payment .pm-deadline {
+            display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap;
+            border: 1px solid var(--tl-border); border-radius: 16px; padding: 16px 22px; margin-bottom: 22px;
+        }
+        body.pg-user-payment .pm-deadline .lbl { font-size: 15px; }
+        body.pg-user-payment .pm-deadline .lbl b { font-size: 17px; }
+        body.pg-user-payment .pm-deadline .lbl em { font-size: 13px; margin-left: 8px; }
+
+        /* ---------- Phương thức thanh toán ---------- */
+        body.pg-user-payment .pm-method {
+            display: flex; align-items: center; gap: 14px; padding: 16px 4px; border-bottom: 1px solid var(--tl-border); cursor: pointer;
+        }
+        body.pg-user-payment .pm-method:last-child { border-bottom: 0; }
+        body.pg-user-payment .pm-method input { width: 22px; height: 22px; flex: 0 0 22px; accent-color: var(--tl-primary); cursor: pointer; margin: 0; }
+        body.pg-user-payment .pm-method .ico {
+            flex: 0 0 42px; height: 42px; border-radius: 12px; background: var(--tl-primary-soft); color: var(--tl-primary);
+            display: inline-flex; align-items: center; justify-content: center; font-size: 20px;
+        }
+        body.pg-user-payment .pm-method .txt { flex: 1; min-width: 0; }
+        body.pg-user-payment .pm-method .txt b { display: block; font-weight: 500; font-size: 16px; }
+        body.pg-user-payment .pm-method .txt small { color: var(--tl-muted); font-size: 13px; }
+        body.pg-user-payment .pm-method.disabled { cursor: not-allowed; opacity: .55; }
+        body.pg-user-payment .pm-method.disabled input { cursor: not-allowed; }
+        body.pg-user-payment .pm-soon { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: #eef0f4; color: #6b7385; white-space: nowrap; }
+
+        /* ---------- Thông tin đơn (cột trái, dưới phương thức) ---------- */
+        body.pg-user-payment .pm-kv { display: grid; grid-template-columns: 170px 1fr; gap: 10px 16px; font-size: 15px; margin: 0; }
+        body.pg-user-payment .pm-kv dt { font-weight: 400; color: var(--tl-muted); }
+        body.pg-user-payment .pm-kv dd { margin: 0; overflow-wrap: anywhere; }
+        @media (max-width: 575.98px) { body.pg-user-payment .pm-kv { grid-template-columns: 1fr; gap: 2px; } body.pg-user-payment .pm-kv dd { margin-bottom: 8px; } }
+        body.pg-user-payment .pm-detail dd { font-weight: 500; }
+        body.pg-user-payment .pm-detail .code { color: #f26b1d; font-size: 18px; font-weight: 600; letter-spacing: .02em; }
+        body.pg-user-payment .pm-detail .red { color: #e0252b; }
+        body.pg-user-payment .pm-expired-note { display: block; color: #e0252b; font-size: 13px; font-weight: 400; margin-top: 4px; }
+        body.pg-user-payment .bk-submit.home { background: var(--tl-primary); }
+
+        /* Popup hết hạn thanh toán */
+        body.pg-user-payment .pm-expired .modal-content { border: 0; border-radius: 24px; text-align: center; padding: 34px 28px 28px; }
+        body.pg-user-payment .pm-expired .ico {
+            width: 92px; height: 92px; border-radius: 50%; margin: 0 auto 16px; background: #fff4e5; color: #f59e0b;
+            display: flex; align-items: center; justify-content: center; font-size: 46px;
+        }
+        body.pg-user-payment .pm-expired h5 { font-weight: 700; font-size: 22px; margin-bottom: 12px; }
+        body.pg-user-payment .pm-expired p { color: var(--tl-muted); font-size: 15px; margin-bottom: 22px; }
+        body.pg-user-payment .pm-expired .bk-btn { padding: 11px 30px; }
+        body.pg-user-payment .pm-copy-code {
+            border: 0; background: var(--tl-primary-soft); color: var(--tl-primary); border-radius: 8px; padding: 4px 10px;
+            font-size: 13px; margin-left: 10px; vertical-align: middle;
+        }
+        body.pg-user-payment .pm-copy-code.copied { background: #dcfce7; color: #16a34a; }
+        body.pg-user-payment .pm-pax { width: 100%; font-size: 14px; }
+        body.pg-user-payment .pm-pax th { color: var(--tl-muted); font-weight: 500; padding: 8px 10px; border-bottom: 1px solid var(--tl-border); white-space: nowrap; }
+        body.pg-user-payment .pm-pax td { padding: 10px; border-bottom: 1px dashed var(--tl-border); }
+        body.pg-user-payment .pm-pax tr:last-child td { border-bottom: 0; }
+
+        /* ---------- Cột phải: phiếu xác nhận + tổng tiền ---------- */
+        body.pg-user-payment .bk-side { position: sticky; top: 24px; }
+        body.pg-user-payment .bk-summary { background: #fff; border-radius: 24px; padding: 30px; }
+        body.pg-user-payment .bk-summary h2 { font-size: 23px; font-weight: 700; margin: 0 0 22px; }
+        body.pg-user-payment .bk-tour { display: flex; gap: 16px; padding-bottom: 22px; border-bottom: 1px solid var(--tl-border); }
+        body.pg-user-payment .bk-tour-img { flex: 0 0 120px; height: 120px; border-radius: 16px; overflow: hidden; background: #e9edf4; }
+        body.pg-user-payment .bk-tour-img img { width: 100%; height: 100%; object-fit: cover; }
+        body.pg-user-payment .bk-tour-name { font-size: 15px; line-height: 1.5; margin-bottom: 6px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+        body.pg-user-payment .bk-tour-code { color: var(--tl-primary); font-size: 13px; display: inline-flex; align-items: center; gap: 6px; }
+        body.pg-user-payment .bk-acc + .bk-acc, body.pg-user-payment .bk-tour + .bk-acc { border-top: 1px solid var(--tl-border); }
+        body.pg-user-payment .bk-acc-head {
+            width: 100%; border: 0; background: none; padding: 16px 0; display: flex; align-items: center; gap: 12px;
+            color: var(--tl-primary); font-size: 17px; font-weight: 500; text-align: left;
+        }
+        body.pg-user-payment .bk-acc-head > i:first-child { font-size: 19px; }
+        body.pg-user-payment .bk-acc-head .chev { margin-left: auto; color: var(--tl-primary); transition: transform .2s; }
+        body.pg-user-payment .bk-acc.open .bk-acc-head .chev { transform: rotate(180deg); }
+        body.pg-user-payment .bk-acc-body { display: none; padding: 0 0 18px; }
+        body.pg-user-payment .bk-acc.open .bk-acc-body { display: block; }
+        body.pg-user-payment .bk-line { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; font-size: 13px; }
+        body.pg-user-payment .bk-line span { color: var(--tl-muted); }
+        body.pg-user-payment .bk-line b { font-weight: 500; text-align: right; }
+        body.pg-user-payment .bk-cost { display: grid; grid-template-columns: 1fr auto minmax(110px, auto); align-items: center; gap: 0 16px; padding: 7px 0; font-size: 15px; }
+        body.pg-user-payment .bk-cost em { font-style: normal; white-space: nowrap; }
+        body.pg-user-payment .bk-cost b { font-weight: 500; text-align: right; white-space: nowrap; }
+
+        body.pg-user-payment .bk-total-card { background: #fff; border-radius: 24px; padding: 26px 30px; margin-top: 24px; }
+        body.pg-user-payment .bk-sub-line { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; font-size: 15px; }
+        body.pg-user-payment .bk-sub-line b { font-weight: 500; white-space: nowrap; }
+        body.pg-user-payment .bk-total { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 0 0 20px; border-bottom: 2px solid var(--tl-border); }
+        body.pg-user-payment .bk-total span { font-size: 21px; font-weight: 700; }
+        body.pg-user-payment .bk-total strong { font-size: 25px; font-weight: 700; color: var(--tl-price); white-space: nowrap; }
+        body.pg-user-payment .bk-submit {
+            width: 100%; border: 0; border-radius: 999px; padding: 14px; font-size: 16px; font-weight: 600; margin-top: 22px;
+            background: var(--tl-price); color: #fff; transition: filter .15s, background .15s;
+        }
+        body.pg-user-payment .bk-submit:hover:not(:disabled) { filter: brightness(.92); }
+        body.pg-user-payment .bk-submit:disabled { background: var(--tl-bg); color: #9aa3b5; cursor: not-allowed; }
+
+        /* ---------- Trạng thái: đang tải / lỗi / hoàn tất ---------- */
+        body.pg-user-payment .bk-skel { border-radius: 24px; background: linear-gradient(90deg, #eceff5 25%, #f7f9fc 50%, #eceff5 75%); background-size: 200% 100%; animation: pm-shimmer 1.2s infinite linear; }
+        @keyframes pm-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+        body.pg-user-payment .bk-state { background: #fff; border-radius: 24px; padding: 64px 20px; text-align: center; color: var(--tl-muted); }
+        body.pg-user-payment .bk-state > i { font-size: 3rem; display: block; margin-bottom: 10px; }
+        body.pg-user-payment .bk-state h1 { font-size: clamp(22px, 2vw, 28px); font-weight: 700; color: var(--tl-text); margin: 12px 0 10px; }
+        body.pg-user-payment .bk-state p { margin-bottom: 8px; }
+        body.pg-user-payment .bk-state .bk-btn { display: inline-block; margin: 16px 4px 0; }
+        body.pg-user-payment .pm-ok { color: #16a34a; }
+        body.pg-user-payment .pm-wait { color: #f59e0b; }
+        body.pg-user-payment .pm-bad { color: #e0252b; }
+
+        /* ---------- Hộp chuyển khoản (mã QR) ---------- */
+        body.pg-user-payment .pm-modal .modal-content { border: 0; border-radius: 24px; overflow: hidden; }
+        body.pg-user-payment .pm-modal .modal-header { padding: 16px 24px; border-bottom: 1px solid var(--tl-border); }
+        body.pg-user-payment .pm-modal .modal-title { font-weight: 700; font-size: 18px; }
+        body.pg-user-payment .pm-modal .modal-body { padding: 22px 24px; }
+        body.pg-user-payment .pm-modal .modal-footer { padding: 14px 24px; gap: 12px; border-top: 1px solid var(--tl-border); }
+        body.pg-user-payment .pm-qr { width: 100%; max-width: 260px; aspect-ratio: 1; border-radius: 16px; border: 1px solid var(--tl-border); background: #f7f9fc; display: block; margin: 0 auto; object-fit: contain; }
+        body.pg-user-payment .pm-qr-note { text-align: center; font-size: 13px; color: var(--tl-muted); margin-top: 10px; }
+        body.pg-user-payment .pm-bank-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px dashed var(--tl-border); font-size: 15px; }
+        body.pg-user-payment .pm-bank-row:last-child { border-bottom: 0; }
+        body.pg-user-payment .pm-bank-row span { color: var(--tl-muted); white-space: nowrap; }
+        body.pg-user-payment .pm-bank-row b { font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+        body.pg-user-payment .pm-bank-row b.hl { color: var(--tl-price); }
+        body.pg-user-payment .pm-copy { border: 0; background: var(--tl-primary-soft); color: var(--tl-primary); border-radius: 8px; width: 30px; height: 30px; flex: 0 0 30px; }
+        body.pg-user-payment .pm-copy.copied { background: #dcfce7; color: #16a34a; }
+        body.pg-user-payment .pm-warn { background: #fff8e6; border-radius: 12px; padding: 10px 14px; font-size: 13px; color: #8a5a00; margin-top: 14px; }
+        body.pg-user-payment .pm-modal .bk-btn { padding: 11px 24px; }
+        body.pg-user-payment .pm-waiting { display: inline-flex; align-items: center; gap: 8px; color: var(--tl-primary); font-size: 14px; font-weight: 500; margin-right: auto; }
+    

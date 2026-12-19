@@ -1,0 +1,59 @@
+/* Trích từ user/review.html — scope pg-user-review */
+
+        /* =========================================================
+           ĐÁNH GIÁ CHUYẾN ĐI — mở từ email (khách vãng lai không cần đăng nhập)
+           cùng giao diện payment.html (class "bk-"), biến màu --tl-*: tour-card.css
+           ========================================================= */
+        body.pg-user-review.review-page { background: var(--tl-bg); color: var(--tl-text); }
+        body.pg-user-review .review-page a { text-decoration: none; }
+        body.pg-user-review .bk-header { background: #fff; box-shadow: 0 2px 12px rgba(16, 24, 40, .05); }
+        body.pg-user-review .bk-header .rv-wrap { display: flex; align-items: center; justify-content: space-between; min-height: 92px; }
+        body.pg-user-review .bk-logo img { height: 56px; }
+        body.pg-user-review .rv-wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+        body.pg-user-review .rv-main { padding: 40px 0 70px; }
+
+        body.pg-user-review .rv-card { background: #fff; border-radius: 24px; padding: 30px; margin-bottom: 20px; }
+        @media (max-width: 575.98px) { body.pg-user-review .rv-card { padding: 22px 16px; border-radius: 18px; } }
+        body.pg-user-review .rv-title { font-size: clamp(22px, 2.2vw, 28px); font-weight: 700; margin: 0 0 6px; }
+        body.pg-user-review .rv-sub { color: var(--tl-muted); margin: 0 0 22px; }
+
+        /* Chuyến đi */
+        body.pg-user-review .rv-trip { display: flex; gap: 16px; align-items: center; }
+        body.pg-user-review .rv-trip-img { flex: 0 0 110px; height: 82px; border-radius: 14px; overflow: hidden; background: #e9edf4; }
+        body.pg-user-review .rv-trip-img img { width: 100%; height: 100%; object-fit: cover; }
+        body.pg-user-review .rv-trip-name { font-weight: 600; font-size: 16px; line-height: 1.45; margin-bottom: 4px; color: var(--tl-text); }
+        body.pg-user-review .rv-trip-meta { color: var(--tl-muted); font-size: 14px; }
+
+        /* Chọn sao */
+        body.pg-user-review .rv-pick { text-align: center; padding: 6px 0 4px; }
+        body.pg-user-review .rv-pick-stars { display: inline-flex; gap: 6px; }
+        body.pg-user-review .rv-star { border: 0; background: none; padding: 2px 4px; font-size: 40px; line-height: 1; color: #dde1e8; transition: transform .1s, color .1s; }
+        body.pg-user-review .rv-star:hover { transform: scale(1.12); }
+        body.pg-user-review .rv-star.on { color: #f5a524; }
+        body.pg-user-review .rv-star:focus-visible { outline: 2px solid var(--tl-primary); border-radius: 8px; }
+        body.pg-user-review .rv-pick-label { min-height: 24px; margin-top: 6px; font-weight: 600; color: #b07400; }
+
+        body.pg-user-review .rv-textarea { border-radius: 14px; min-height: 140px; resize: vertical; }
+        body.pg-user-review .rv-count { font-size: 12px; color: var(--tl-muted); }
+        body.pg-user-review .rv-btn { border: 0; border-radius: 999px; background: var(--tl-primary); color: #fff; font-weight: 600; padding: 13px 34px; font-size: 15px; }
+        body.pg-user-review .rv-btn:hover:not(:disabled) { filter: brightness(.93); color: #fff; }
+        body.pg-user-review .rv-btn:disabled { opacity: .6; }
+        body.pg-user-review .rv-btn-ghost { background: var(--tl-bg); color: var(--tl-text); }
+        body.pg-user-review .rv-btn-ghost:hover { color: var(--tl-text); }
+
+        /* Đánh giá đã gửi */
+        body.pg-user-review .rv-done-stars { color: #f5a524; font-size: 22px; letter-spacing: 3px; }
+        body.pg-user-review .rv-done-stars .off { color: #dde1e8; }
+        body.pg-user-review .rv-done-text { white-space: pre-line; overflow-wrap: anywhere; margin: 10px 0 0; line-height: 1.6; }
+        body.pg-user-review .rv-reply { margin-top: 14px; background: #f5f5f5; border-radius: 6px; padding: 12px 16px; font-size: 14px; color: #555; white-space: pre-line; }
+        body.pg-user-review .rv-reply b { display: block; color: var(--tl-text); font-weight: 500; margin-bottom: 4px; }
+        body.pg-user-review .rv-hidden-note { background: #fdecee; color: #a12232; border-radius: 10px; padding: 8px 12px; font-size: 13px; margin-bottom: 12px; }
+
+        /* Trạng thái */
+        body.pg-user-review .rv-state { background: #fff; border-radius: 24px; padding: 56px 20px; text-align: center; color: var(--tl-muted); }
+        body.pg-user-review .rv-state > i { font-size: 3rem; display: block; margin-bottom: 10px; }
+        body.pg-user-review .rv-state h1 { font-size: clamp(21px, 2vw, 26px); font-weight: 700; color: var(--tl-text); margin: 10px 0; }
+        body.pg-user-review .rv-state .rv-btn { display: inline-block; margin: 16px 4px 0; }
+        body.pg-user-review .rv-skel { border-radius: 24px; height: 420px; background: linear-gradient(90deg, #eceff5 25%, #f7f9fc 50%, #eceff5 75%); background-size: 200% 100%; animation: rv-shimmer 1.2s infinite linear; }
+        @keyframes rv-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+    

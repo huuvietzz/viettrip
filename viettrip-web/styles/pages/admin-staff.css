@@ -1,0 +1,162 @@
+/* Trích từ admin/staff.html — scope pg-admin-staff */
+
+        /* ===== PAGINATION ===== */
+        body.pg-admin-staff .custom-pagination-wrapper {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 16px 2px 4px; flex-wrap: wrap; gap: 10px;
+        }
+        body.pg-admin-staff .pagination-info { font-size: .82rem; color: #6c757d; white-space: nowrap; }
+        body.pg-admin-staff .pagination-info span { font-weight: 600; color: #333; }
+        body.pg-admin-staff .custom-pagination { display: flex; align-items: center; gap: 4px; list-style: none; margin: 0; padding: 0; }
+        body.pg-admin-staff .custom-pagination .page-item { display: flex; }
+        body.pg-admin-staff .custom-pagination .page-btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            min-width: 34px; height: 34px; padding: 0 10px;
+            font-size: .82rem; font-weight: 500; color: #4154f1;
+            background: #fff; border: 1.5px solid #c8cef7; border-radius: 6px;
+            cursor: pointer; transition: background .15s, border-color .15s; line-height: 1; user-select: none;
+        }
+        body.pg-admin-staff .custom-pagination .page-btn:hover:not(.active):not(.disabled):not(.ellipsis) { background: #eef0fd; border-color: #4154f1; }
+        body.pg-admin-staff .custom-pagination .page-btn.active {
+            background: #4154f1; border-color: #4154f1; color: #fff; font-weight: 700;
+            box-shadow: 0 2px 8px rgba(65, 84, 241, .25); pointer-events: none;
+        }
+        body.pg-admin-staff .custom-pagination .page-btn.disabled { color: #b8bfd8; border-color: #e6e9f5; background: #f7f8fc; pointer-events: none; }
+        body.pg-admin-staff .custom-pagination .page-btn.ellipsis { border: none; background: transparent; color: #9aa0bc; pointer-events: none; min-width: 24px; }
+
+        /* ===== LOADING OVERLAY ===== */
+        body.pg-admin-staff .table-wrapper { position: relative; }
+        body.pg-admin-staff #tableLoadingOverlay {
+            display: none; position: absolute; inset: 0;
+            background: rgba(255, 255, 255, .7); z-index: 10;
+            align-items: center; justify-content: center;
+        }
+        body.pg-admin-staff #tableLoadingOverlay.show { display: flex; }
+
+        /* ===== CÔNG TẮC TRẠNG THÁI (giống trang Quản lý tour) ===== */
+        body.pg-admin-staff .status-switch { position: relative; display: inline-block; width: 52px; height: 28px; vertical-align: middle; }
+        body.pg-admin-staff .status-switch input { position: absolute; opacity: 0; width: 0; height: 0; }
+        body.pg-admin-staff .status-switch .slider { position: absolute; inset: 0; cursor: pointer; background: #cfd4dc; border-radius: 999px; transition: background .2s; }
+        body.pg-admin-staff .status-switch .slider::before {
+            content: ""; position: absolute; left: 3px; top: 3px;
+            width: 22px; height: 22px; border-radius: 50%; background: #fff;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, .25);
+            background-repeat: no-repeat; background-position: center; background-size: 14px;
+            transition: transform .2s;
+        }
+        body.pg-admin-staff .status-switch input:checked + .slider { background: #1e9e4a; }
+        body.pg-admin-staff .status-switch input:checked + .slider::before {
+            transform: translateX(24px);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='%231e9e4a'/%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-4.8' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+        }
+        body.pg-admin-staff .status-switch input:focus-visible + .slider { outline: 2px solid #4154f1; outline-offset: 2px; }
+        body.pg-admin-staff .status-switch input:disabled + .slider { opacity: .6; cursor: progress; }
+
+        /* ===== BADGE TRẠNG THÁI ===== */
+        body.pg-admin-staff .st-badge {
+            display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+            padding: 3px 10px; border-radius: 999px; font-size: .78rem; font-weight: 600;
+        }
+        body.pg-admin-staff .st-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+        body.pg-admin-staff .st-running  { background: #e7f6ec; color: #1e7e43; }
+        body.pg-admin-staff .st-inactive { background: #fdecee; color: #c12a3a; }
+
+        /* ===== NÚT LỌC + CHIP BỘ LỌC ===== */
+        body.pg-admin-staff .btn-filter { position: relative; height: 31px; width: 38px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+        body.pg-admin-staff .btn-filter .filter-count {
+            position: absolute; top: -7px; right: -7px; font-size: .68rem; min-width: 18px;
+            padding: 2px 5px; border-radius: 10px;
+        }
+        body.pg-admin-staff .active-filter-bar {
+            display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+            padding: 10px 2px; border-top: 1px solid #ebeef4; font-size: .85rem; color: #555;
+        }
+        body.pg-admin-staff .filter-chip {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: #eef0fd; color: #4154f1; border: 1px solid #d5dafb;
+            border-radius: 6px; padding: 2px 4px 2px 10px; font-size: .8rem;
+        }
+        body.pg-admin-staff .filter-chip button { border: 0; background: none; color: inherit; padding: 0 4px; line-height: 1; }
+        body.pg-admin-staff .filter-chip button:hover { color: #dc3545; }
+        body.pg-admin-staff .btn-clear-all { border: 0; background: none; color: #6c757d; margin-left: auto; padding: 2px 6px; }
+        body.pg-admin-staff .btn-clear-all:hover { color: #dc3545; }
+
+        /* ===== SẮP XẾP THEO CỘT ===== */
+        body.pg-admin-staff .sort-btn {
+            border: 0; background: none; padding: 0; font: inherit; font-weight: inherit; color: inherit;
+            display: inline-flex; align-items: center; gap: 4px; cursor: pointer; white-space: nowrap;
+        }
+        body.pg-admin-staff .sort-btn:hover { color: #4154f1; }
+        body.pg-admin-staff .sort-btn:focus-visible { outline: 2px solid #4154f1; outline-offset: 2px; border-radius: 4px; }
+        body.pg-admin-staff .sort-btn .sort-icon { font-size: .8rem; color: #adb5bd; opacity: 0; transition: opacity .15s; }
+        body.pg-admin-staff .sort-btn:hover .sort-icon { opacity: .6; }
+        body.pg-admin-staff .sort-btn.sort-active { color: #4154f1; }
+        body.pg-admin-staff .sort-btn.sort-active .sort-icon { opacity: 1; color: #4154f1; font-size: 1rem; }
+
+        body.pg-admin-staff #promotionTable th { white-space: nowrap; }
+
+        /* ===== FORM CHIA MỤC (dùng chung cho Thêm / Sửa / Xem) ===== */
+        body.pg-admin-staff .form-section { border: 1px solid #e6e9f2; border-radius: 10px; padding: 14px 16px 16px; }
+        body.pg-admin-staff .form-section + .form-section { margin-top: 14px; }
+        body.pg-admin-staff .form-section-title {
+            display: flex; align-items: center; gap: 8px; margin-bottom: 12px;
+            font-size: .95rem; font-weight: 700; color: #212529;
+        }
+        body.pg-admin-staff .readonly-box {
+            min-height: 38px; padding: 6px 12px; border-radius: .375rem;
+            background: #f4f6fa; border: 1px dashed #d3d9e4; color: #333; font-weight: 600;
+            display: flex; align-items: center;
+        }
+        body.pg-admin-staff .active-field { display: flex; align-items: center; min-height: 38px; margin: 0; }
+        body.pg-admin-staff .active-field .form-check-input { width: 2.6em; height: 1.35em; cursor: pointer; }
+
+        /* Chế độ XEM: ô nhập trông như chữ thường, ẩn những gì chỉ dùng khi nhập */
+        body.pg-admin-staff #formModal.is-view .form-control:disabled,
+        body.pg-admin-staff #formModal.is-view .form-select:disabled,
+        body.pg-admin-staff #formModal.is-view .input-group-text { background: #f8f9fc; color: #212529; opacity: 1; }
+        body.pg-admin-staff #formModal.is-view .field-hint,
+        body.pg-admin-staff #formModal.is-view .req { display: none !important; }
+        body.pg-admin-staff #formModal.is-view .btn-check:disabled + .btn { opacity: 1; }
+        body.pg-admin-staff #formModal.is-view .btn-check:not(:checked):disabled + .btn { opacity: .45; }
+        body.pg-admin-staff #formModal.is-view .active-field .form-check-input:disabled { opacity: 1; cursor: default; }
+
+        /* Lịch chọn ngày giờ (flatpickr, 24h) nằm trong modal */
+        body.pg-admin-staff .flatpickr-wrapper { display: block; }
+        body.pg-admin-staff .flatpickr-calendar.static { z-index: 30; }
+        body.pg-admin-staff .flatpickr-input[readonly]:not(:disabled) { background: #fff; cursor: pointer; }
+        /* ===== FORM THÊM / SỬA ===== */
+        body.pg-admin-staff .form-label .req { color: #dc3545; }
+        body.pg-admin-staff .field-hint { font-size: .78rem; color: #6c757d; margin-top: 4px; }
+        /* ===== KHÁCH HÀNG TRONG BẢNG ===== */
+        body.pg-admin-staff .cus-cell { display: flex; align-items: center; gap: 12px; min-width: 0; }
+        body.pg-admin-staff .cus-avatar {
+            flex: 0 0 40px; width: 40px; height: 40px; border-radius: 50%; object-fit: cover;
+            background: #e4e6eb; color: #8a94a6; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+        }
+        body.pg-admin-staff .cus-name { font-weight: 600; color: #212529; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        body.pg-admin-staff .cell-ellipsis { max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }   /* email / địa chỉ dài → "…", rê chuột xem đủ */
+        body.pg-admin-staff .cus-email { font-size: .8rem; color: #6c757d; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        body.pg-admin-staff .date-main { color: #212529; white-space: nowrap; font-size: .85rem; }
+        body.pg-admin-staff .verify-yes { color: #1e7e43; font-size: .82rem; white-space: nowrap; }
+        body.pg-admin-staff .verify-no  { color: #b25e00; font-size: .82rem; white-space: nowrap; }
+        body.pg-admin-staff .role-badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .78rem; font-weight: 600; white-space: nowrap; }
+        body.pg-admin-staff .role-admin { background: #fdecee; color: #c12a3a; }
+        body.pg-admin-staff .role-staff { background: #eef0fd; color: #4154f1; }
+        body.pg-admin-staff .self-tag { font-size: .72rem; font-weight: 600; color: #1e7e43; background: #e7f6ec; border-radius: 999px; padding: 1px 8px; margin-left: 6px; }
+        body.pg-admin-staff .status-switch input:disabled + .slider { cursor: not-allowed; opacity: .55; }
+        body.pg-admin-staff .count-pill { display: inline-block; min-width: 28px; padding: 1px 8px; border-radius: 999px; background: #eef0fd; color: #4154f1; font-weight: 600; font-size: .82rem; }
+        body.pg-admin-staff .count-pill.zero { background: #f1f3f9; color: #8a94a6; }
+        body.pg-admin-staff #staffTable th { white-space: nowrap; }
+        /* Khoảng cách giữa các cột thông tin rộng hơn mặc định của Bootstrap */
+        body.pg-admin-staff #staffTable th, body.pg-admin-staff #staffTable td { padding-left: 14px; padding-right: 14px; }
+
+        /* Ảnh + tên ở đầu popup (chế độ Xem / Sửa) */
+        body.pg-admin-staff .form-profile { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+        body.pg-admin-staff .form-profile .cus-avatar { flex-basis: 56px; width: 56px; height: 56px; font-size: 1.6rem; }
+        body.pg-admin-staff .form-profile-name { font-weight: 700; font-size: 1.05rem; }
+        body.pg-admin-staff .form-profile-meta { font-size: .82rem; color: #6c757d; }
+        body.pg-admin-staff .readonly-box {
+            min-height: 38px; padding: 6px 12px; border-radius: .375rem;
+            background: #f4f6fa; border: 1px dashed #d3d9e4; color: #333; display: flex; align-items: center;
+        }
+    

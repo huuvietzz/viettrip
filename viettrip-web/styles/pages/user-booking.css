@@ -1,0 +1,350 @@
+/* Trích từ user/booking.html — scope pg-user-booking */
+
+    /* =========================================================
+       ĐẶT TOUR — class "bk-" chỉ dùng ở trang này. Biến màu --tl-*: assets/css/tour-card.css
+       ========================================================= */
+    body.pg-user-booking.booking-page { background: var(--tl-bg); color: var(--tl-text); }
+    body.pg-user-booking .bk-wrap { max-width: 1640px; margin: 0 auto; padding: 0 24px; }
+    @media (max-width: 575.98px) { body.pg-user-booking .bk-wrap { padding: 0 12px; } }
+    body.pg-user-booking .booking-page a { text-decoration: none; }
+
+    /* ---------- Header thanh toán: logo | các bước | đăng nhập ---------- */
+    body.pg-user-booking .bk-header { background: #fff; box-shadow: 0 2px 12px rgba(16, 24, 40, .05); }
+    body.pg-user-booking .bk-header .bk-wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 92px; }
+    body.pg-user-booking .bk-logo img { height: 56px; }
+    body.pg-user-booking .bk-steps { display: flex; align-items: center; gap: 14px 22px; flex-wrap: wrap; margin-left: auto; }
+    body.pg-user-booking .bk-step { display: inline-flex; align-items: center; gap: 10px; color: var(--tl-muted); font-size: 15px; white-space: nowrap; }
+    body.pg-user-booking .bk-step b {
+      width: 30px; height: 30px; border-radius: 50%; background: #6b7385; color: #fff; font-size: 12px;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    body.pg-user-booking .bk-step.active { color: var(--tl-primary); font-weight: 500; }
+    body.pg-user-booking .bk-step.active b { background: var(--tl-primary); }
+    body.pg-user-booking .bk-step-sep { color: var(--tl-muted); }
+    body.pg-user-booking .bk-header .btn-getstarted { margin-left: 12px; }
+    @media (max-width: 991.98px) { body.pg-user-booking .bk-steps { display: none; } }
+
+    /* ---------- Bố cục ---------- */
+    body.pg-user-booking .bk-main { padding: 40px 0 70px; }
+    body.pg-user-booking .bk-title { font-size: clamp(24px, 2.1vw, 30px); font-weight: 700; margin: 0 0 8px; }
+    body.pg-user-booking .bk-sub { color: var(--tl-muted); font-size: 15px; margin: 0 0 28px; }
+    body.pg-user-booking .bk-card { background: #fff; border-radius: 24px; padding: 30px; margin-bottom: 24px; }
+    body.pg-user-booking .bk-card > h2 { font-size: 21px; font-weight: 700; margin: 0 0 20px; }
+    @media (max-width: 575.98px) { body.pg-user-booking .bk-card { padding: 22px 16px; border-radius: 18px; } }
+
+    /* Gợi ý đăng nhập */
+    body.pg-user-booking .bk-login-tip {
+      display: flex; align-items: center; gap: 12px; background: var(--tl-primary-soft); border-radius: 14px;
+      padding: 14px 18px; margin-bottom: 22px; font-size: 14px;
+    }
+    body.pg-user-booking .bk-login-tip i { font-size: 19px; color: var(--tl-primary); }
+    body.pg-user-booking .bk-login-tip a { color: var(--tl-primary); font-weight: 700; text-decoration: underline; }
+
+    /* Ô nhập bo tròn nền xám */
+    body.pg-user-booking .bk-label { display: block; font-size: 14px; margin-bottom: 8px; }
+    body.pg-user-booking .bk-label .req { color: #e0252b; }
+    body.pg-user-booking .bk-input {
+      width: 100%; border: 1px solid transparent; border-radius: 999px; background: var(--tl-bg);
+      padding: 12px 20px; font-size: 14px; color: var(--tl-text); outline: 0; transition: border-color .15s, background .15s;
+    }
+    body.pg-user-booking .bk-input::placeholder { color: #9aa3b5; }
+    body.pg-user-booking .bk-input:focus { border-color: var(--tl-primary); background: #fff; }
+    body.pg-user-booking .bk-input.is-invalid { border-color: #e0252b; background: #fff; }
+    body.pg-user-booking textarea.bk-input { border-radius: 20px; min-height: 140px; resize: vertical; }
+    body.pg-user-booking select.bk-input { appearance: none; background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%236b7385' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e"); background-repeat: no-repeat; background-position: right 20px center; background-size: 14px; }
+    body.pg-user-booking .bk-error { display: none; color: #e0252b; font-size: 12px; margin: 6px 0 0 18px; }
+    body.pg-user-booking .bk-input.is-invalid + .bk-error { display: block; }
+
+    /* ---------- Số hành khách ---------- */
+    body.pg-user-booking .bk-counters { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 28px; }
+    @media (max-width: 767.98px) { body.pg-user-booking .bk-counters { grid-template-columns: 1fr; } }
+    body.pg-user-booking .bk-counter {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: var(--tl-bg); border-radius: 999px; padding: 12px 16px 12px 28px;
+    }
+    body.pg-user-booking .bk-counter > div:first-child { min-width: 0; white-space: nowrap; }
+    body.pg-user-booking .bk-counter b { display: block; font-weight: 500; font-size: 16px; }
+    body.pg-user-booking .bk-counter small { color: var(--tl-muted); font-size: 13px; display: inline-flex; align-items: center; gap: 6px; }
+    body.pg-user-booking .bk-counter small i { color: var(--tl-text); cursor: help; }
+    body.pg-user-booking .bk-step-ctrl { display: flex; align-items: center; gap: 14px; }
+    body.pg-user-booking .bk-step-ctrl button {
+      width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--tl-text); background: transparent;
+      color: var(--tl-text); font-size: 18px; display: flex; align-items: center; justify-content: center; transition: background .15s;
+    }
+    body.pg-user-booking .bk-step-ctrl button:hover:not(:disabled) { background: #fff; }
+    body.pg-user-booking .bk-step-ctrl button:disabled { border-color: #c7ccd6; color: #c7ccd6; cursor: not-allowed; }
+    body.pg-user-booking .bk-step-ctrl span { min-width: 26px; text-align: center; font-size: 18px; }
+    /* Thông báo nổi (hết chỗ...) — góc trên, tự ẩn sau 3 giây */
+    body.pg-user-booking .bk-toasts { position: fixed; z-index: 1090; top: 24px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; gap: 10px; width: min(440px, calc(100% - 24px)); pointer-events: none; }
+    body.pg-user-booking .bk-toast {
+      display: flex; align-items: center; gap: 14px; background: #fff; border-radius: 12px; padding: 16px 20px;
+      box-shadow: 0 10px 30px rgba(16, 24, 40, .16); font-size: 15px; line-height: 1.45; color: var(--tl-text);
+      pointer-events: auto; animation: bk-toast-in .25s ease-out; transition: opacity .3s, transform .3s;
+    }
+    body.pg-user-booking .bk-toast i { flex: 0 0 auto; font-size: 24px; color: #e0252b; }
+    body.pg-user-booking .bk-toast.hide { opacity: 0; transform: translateY(-8px); }
+    @keyframes bk-toast-in { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+
+    /* ---------- Thông tin từng hành khách ---------- */
+    body.pg-user-booking .bk-group + .bk-group { margin-top: 26px; }
+    body.pg-user-booking .bk-group-title { display: flex; align-items: center; gap: 10px; color: var(--tl-primary); font-size: 19px; font-weight: 600; margin-bottom: 8px; }
+    body.pg-user-booking .bk-group-title small { color: var(--tl-muted); font-size: 13px; font-weight: 400; }
+    body.pg-user-booking .bk-single-note { color: var(--tl-primary); font-size: 14px; margin-bottom: 14px; }
+    body.pg-user-booking .bk-pax { display: flex; align-items: center; gap: 16px; margin-top: 12px; }
+    body.pg-user-booking .bk-pax-no { flex: 0 0 40px; font-size: 16px; }
+    body.pg-user-booking .bk-pax-box {
+      flex: 1; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      border: 1px dashed #cdd3df; border-radius: 999px; padding: 13px 22px; background: #fff; text-align: left;
+      transition: border-color .15s, background .15s;
+    }
+    body.pg-user-booking .bk-pax-box:hover { border-color: var(--tl-primary); }
+    body.pg-user-booking .bk-pax-box.is-invalid { border-color: #e0252b; }
+    body.pg-user-booking .bk-pax-box .who { color: var(--tl-muted); font-size: 15px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    body.pg-user-booking .bk-pax-box .who .req { color: #e0252b; }
+    body.pg-user-booking .bk-pax-box.filled { border-style: solid; border-color: var(--tl-border); }
+    body.pg-user-booking .bk-pax-box.filled .who { color: var(--tl-text); font-weight: 500; }
+    body.pg-user-booking .bk-pax-box.filled .who small { color: var(--tl-muted); font-weight: 400; margin-left: 8px; }
+    body.pg-user-booking .bk-pax-box .act { flex: 0 0 auto; color: #e0252b; font-size: 15px; display: inline-flex; align-items: center; gap: 8px; }
+    body.pg-user-booking .bk-pax-box.filled .act { color: var(--tl-primary); }
+    body.pg-user-booking .bk-single { flex: 0 0 auto; text-align: center; font-size: 14px; }
+    body.pg-user-booking .bk-single .form-switch { padding: 0; margin: 6px 0 0; display: flex; justify-content: center; }
+    body.pg-user-booking .bk-single .form-check-input { width: 3.4em; height: 1.8em; margin: 0; cursor: pointer; }
+    body.pg-user-booking .bk-single .form-check-input:checked { background-color: var(--tl-primary); border-color: var(--tl-primary); }
+    body.pg-user-booking .bk-pax-tag { margin: 4px 0 0 56px; color: var(--tl-primary); font-size: 13px; }
+    @media (max-width: 575.98px) {
+      body.pg-user-booking .bk-pax { flex-wrap: wrap; gap: 8px 10px; }
+      body.pg-user-booking .bk-pax-no { flex: 0 0 auto; font-size: 13px; }
+      body.pg-user-booking .bk-pax-box { flex: 1 1 0; min-width: 0; padding: 12px 14px; }
+      body.pg-user-booking .bk-pax-box .who, body.pg-user-booking .bk-pax-box .act { font-size: 13px; }
+      body.pg-user-booking .bk-pax-box .who small { display: block; margin-left: 0 !important; }
+      body.pg-user-booking .bk-single .form-switch { margin: 0; }
+      body.pg-user-booking .bk-single { display: flex; flex-basis: 100%; flex-direction: row; justify-content: flex-end; align-items: center; gap: 10px; }
+      body.pg-user-booking .bk-pax-tag { margin-left: 0; }
+    }
+
+    /* Hộp nhập thông tin TẤT CẢ hành khách */
+    body.pg-user-booking .bk-modal .modal-content { border: 0; border-radius: 24px; overflow: hidden; }
+    body.pg-user-booking .bk-modal .modal-header { padding: 14px 22px; border-bottom: 1px solid var(--tl-border); }
+    body.pg-user-booking .bk-modal .modal-title { font-weight: 700; font-size: 18px; }
+    body.pg-user-booking .bk-modal .modal-body { background: var(--tl-bg); padding: 14px 18px; }
+    body.pg-user-booking .bk-modal .modal-footer { padding: 12px 22px; gap: 12px; border-top: 1px solid var(--tl-border); }
+    body.pg-user-booking .bk-modal .modal-footer .bk-btn { flex: 0 1 180px; margin: 0; padding: 10px 20px; font-size: 14px; }
+    body.pg-user-booking .bk-mnote { background: var(--tl-primary-soft); border-radius: 14px; padding: 9px 14px; margin-bottom: 12px; font-size: 13px; }
+    body.pg-user-booking .bk-mnote b { color: var(--tl-primary); }
+    body.pg-user-booking .bk-mgroup { background: #fff; border-radius: 16px; padding: 14px 18px; }
+    body.pg-user-booking .bk-mgroup + .bk-mgroup { margin-top: 12px; }
+    body.pg-user-booking .bk-mgroup-title { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--tl-muted); margin-bottom: 10px; }
+    body.pg-user-booking .bk-mgroup-title { flex-wrap: wrap; }
+    body.pg-user-booking .bk-mgroup-title b { color: var(--tl-primary); font-size: 14px; font-weight: 600; white-space: nowrap; }
+    body.pg-user-booking .bk-mgroup-title i { color: var(--tl-primary); font-size: 16px; }
+    body.pg-user-booking .bk-mpax { display: grid; grid-template-columns: 28px 1fr; gap: 0 8px; scroll-margin-top: 12px; }
+    body.pg-user-booking .bk-mpax + .bk-mpax { margin-top: 14px; padding-top: 14px; border-top: 1px dashed #d6dbe5; }
+    body.pg-user-booking .bk-mpax-no { font-weight: 600; font-size: 14px; padding-top: 1px; }
+    body.pg-user-booking .bk-mpax .bk-label { font-size: 13px; margin-bottom: 4px; }
+    body.pg-user-booking .bk-mpax .row { --bs-gutter-y: .6rem; --bs-gutter-x: .75rem; }
+    body.pg-user-booking .bk-mpax .bk-error { font-size: 12px; margin-top: 4px; }
+    body.pg-user-booking .bk-mpax .bk-input { padding: 8px 16px; font-size: 14px; }
+    body.pg-user-booking .bk-mpax select.bk-input { background-position: right 14px center; background-size: 12px; }
+    body.pg-user-booking .bk-mpax .bk-single-field { display: flex; flex-direction: column; align-items: center; }
+    body.pg-user-booking .bk-mpax .form-switch { padding: 0; margin: 4px 0 0; }
+    body.pg-user-booking .bk-mpax .form-check-input { width: 2.8em; height: 1.5em; margin: 0; cursor: pointer; }
+    body.pg-user-booking .bk-mpax .form-check-input:checked { background-color: var(--tl-primary); border-color: var(--tl-primary); }
+    @media (max-width: 575.98px) {
+      body.pg-user-booking .bk-modal .modal-body { padding: 14px; }
+      body.pg-user-booking .bk-mgroup { padding: 16px; }
+      body.pg-user-booking .bk-mpax { grid-template-columns: 1fr; }
+      body.pg-user-booking .bk-mpax-no { margin-bottom: 6px; }
+      body.pg-user-booking .bk-modal .modal-footer { flex-wrap: nowrap; padding: 12px 14px; }
+      body.pg-user-booking .bk-modal .modal-footer .bk-btn { flex: 1 1 0; padding: 12px; }
+    }
+    body.pg-user-booking .bk-btn {
+      border: 0; border-radius: 999px; background: var(--tl-primary); color: #fff; font-weight: 600; padding: 13px 30px; font-size: 14px;
+    }
+    body.pg-user-booking .bk-btn:hover { filter: brightness(.93); color: #fff; }
+    body.pg-user-booking .bk-btn-ghost { background: var(--tl-bg); color: var(--tl-text); }
+    body.pg-user-booking .bk-btn-ghost:hover { color: var(--tl-text); }
+    body.pg-user-booking .bk-btn-outline { background: #fff; color: var(--tl-text); border: 1px solid #cdd3df; }
+    body.pg-user-booking .bk-btn-outline:hover { color: var(--tl-text); background: var(--tl-bg); filter: none; }
+
+    /* ---------- Tóm tắt đơn hàng (cột phải, dính khi cuộn) ---------- */
+    body.pg-user-booking .bk-side { position: sticky; top: 24px; }
+    body.pg-user-booking .bk-summary { background: #fff; border-radius: 24px; padding: 30px; }
+    body.pg-user-booking .bk-summary h2 { font-size: 23px; font-weight: 700; margin: 0 0 22px; }
+    body.pg-user-booking .bk-tour { display: flex; gap: 16px; padding-bottom: 22px; border-bottom: 1px solid var(--tl-border); }
+    body.pg-user-booking .bk-tour-img { flex: 0 0 120px; height: 120px; border-radius: 16px; overflow: hidden; background: #e9edf4; }
+    body.pg-user-booking .bk-tour-img img { width: 100%; height: 100%; object-fit: cover; }
+    body.pg-user-booking .bk-tour-name { font-size: 15px; line-height: 1.5; margin-bottom: 6px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+    body.pg-user-booking .bk-tour-code { color: var(--tl-primary); font-size: 13px; display: inline-flex; align-items: center; gap: 6px; }
+
+    body.pg-user-booking .bk-acc + .bk-acc, body.pg-user-booking .bk-tour + .bk-acc { border-top: 1px solid var(--tl-border); }
+    body.pg-user-booking .bk-acc-head {
+      width: 100%; border: 0; background: none; padding: 16px 0; display: flex; align-items: center; gap: 12px;
+      color: var(--tl-primary); font-size: 17px; font-weight: 500; text-align: left;
+    }
+    body.pg-user-booking .bk-acc-head > i:first-child { font-size: 19px; }
+    body.pg-user-booking .bk-acc-head .chev { margin-left: auto; color: var(--tl-primary); transition: transform .2s; }
+    body.pg-user-booking .bk-acc.open .bk-acc-head .chev { transform: rotate(180deg); }
+    body.pg-user-booking .bk-acc-body { display: none; padding: 0 0 18px; }
+    body.pg-user-booking .bk-acc.open .bk-acc-body { display: block; }
+    body.pg-user-booking .bk-line { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; font-size: 13px; }
+    body.pg-user-booking .bk-line span { color: var(--tl-muted); }
+    body.pg-user-booking .bk-line b { font-weight: 500; text-align: right; }
+
+    body.pg-user-booking .bk-total-card { background: #fff; border-radius: 24px; padding: 26px 30px; margin-top: 24px; }
+
+    /* Chi tiết chi phí: tên | 2 x | đơn giá — giãn dòng như Vietravel */
+    body.pg-user-booking .bk-cost { display: grid; grid-template-columns: 1fr auto minmax(120px, auto); align-items: center; gap: 0 16px; padding: 9px 0; font-size: 15px; }
+    body.pg-user-booking .bk-cost span { color: var(--tl-text); }
+    body.pg-user-booking .bk-cost em { font-style: normal; color: var(--tl-text); white-space: nowrap; }
+    body.pg-user-booking .bk-cost b { font-weight: 500; text-align: right; white-space: nowrap; }
+    body.pg-user-booking .bk-sub-line { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; font-size: 15px; }
+    body.pg-user-booking .bk-sub-line b { font-weight: 500; white-space: nowrap; }
+    body.pg-user-booking .bk-sub-line + .bk-total { padding-top: 10px; }
+
+    /* ---------- Ô ngày sinh dd / mm / yyyy + bảng chọn 3 cột ---------- */
+    body.pg-user-booking .bk-dob { position: relative; }
+    body.pg-user-booking .bk-dob-box {
+      display: flex; align-items: center; border: 1px solid transparent; border-radius: 999px; background: var(--tl-bg);
+      padding: 0 14px 0 20px; transition: border-color .15s, background .15s;
+    }
+    body.pg-user-booking .bk-dob.open .bk-dob-box, body.pg-user-booking .bk-dob-box:focus-within { border-color: var(--tl-primary); background: #fff; }
+    body.pg-user-booking .bk-dob.is-invalid .bk-dob-box { border-color: #e0252b; background: #fff; }
+    body.pg-user-booking .bk-dob.is-invalid + .bk-error { display: block; }
+    body.pg-user-booking .bk-dob-seg { flex: 1 1 0; min-width: 0; border: 0; background: transparent; outline: 0; text-align: center; padding: 8px 0; font-size: 14px; color: var(--tl-text); }
+    body.pg-user-booking .bk-dob-seg::placeholder { color: #9aa3b5; }
+    body.pg-user-booking .bk-dob-seg.y { flex-grow: 1.4; }
+    body.pg-user-booking .bk-dob-sep { color: var(--tl-text); padding: 0 2px; }
+    body.pg-user-booking .bk-dob-btn { flex: 0 0 auto; border: 0; background: none; color: var(--tl-muted); font-size: 18px; padding: 4px 4px 4px 10px; line-height: 1; }
+    body.pg-user-booking .bk-dob-btn:hover { color: var(--tl-primary); }
+    /* fixed: nổi đè lên cả khung hộp (không bị thân hộp có thanh cuộn cắt mất), vị trí tính bằng JS ngay dưới ô */
+    body.pg-user-booking .bk-dpick {
+      position: fixed; z-index: 1070; top: 0; left: 0; display: none; gap: 8px;
+      background: transparent; filter: drop-shadow(0 10px 24px rgba(16, 24, 40, .14));
+    }
+    body.pg-user-booking .bk-dob.open .bk-dpick { display: flex; }
+    body.pg-user-booking .bk-dcol { width: 92px; height: var(--dpick-h, 280px); overflow-y: auto; background: #fff; border: 1px solid var(--tl-border); border-radius: 14px; padding: 6px; scrollbar-width: thin; }
+    body.pg-user-booking .bk-dcol.y { width: 100px; }
+    body.pg-user-booking .bk-dcol button { display: block; width: 100%; border: 0; background: none; padding: 11px 0; font-size: 14px; color: var(--tl-text); border-radius: 10px; }
+    body.pg-user-booking .bk-dcol button + button { border-top: 1px solid #eef1f6; }
+    body.pg-user-booking .bk-dcol button:hover { background: var(--tl-bg); }
+    body.pg-user-booking .bk-dcol button.on { background: var(--tl-primary); color: #fff; font-weight: 600; }
+    body.pg-user-booking .bk-dcol button:disabled { color: #c7ccd6; background: none; cursor: not-allowed; }
+
+    /* ---------- Combobox giới tính ---------- */
+    body.pg-user-booking .bk-gsel { position: relative; }
+    body.pg-user-booking .bk-gsel-btn {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      border: 1px solid #cdd3df; border-radius: 999px; background: #fff; padding: 8px 18px; font-size: 14px; color: var(--tl-text); text-align: left;
+      transition: border-color .15s;
+    }
+    body.pg-user-booking .bk-gsel-btn i { transition: transform .2s; color: var(--tl-text); }
+    body.pg-user-booking .bk-gsel.open .bk-gsel-btn { border-color: var(--tl-primary); }
+    body.pg-user-booking .bk-gsel.open .bk-gsel-btn i { transform: rotate(180deg); }
+    body.pg-user-booking .bk-gsel-menu {
+      position: absolute; z-index: 40; left: 0; right: 0; top: calc(100% + 6px); display: none; padding: 6px;
+      background: #fff; border: 1px solid var(--tl-border); border-radius: 16px; box-shadow: 0 10px 24px rgba(16, 24, 40, .12);
+    }
+    body.pg-user-booking .bk-gsel.open .bk-gsel-menu { display: block; }
+    body.pg-user-booking .bk-gsel-menu button { display: block; width: 100%; border: 0; background: none; text-align: left; padding: 11px 14px; border-radius: 10px; font-size: 14px; color: var(--tl-text); }
+    body.pg-user-booking .bk-gsel-menu button + button { border-top: 1px solid #eef1f6; }
+    body.pg-user-booking .bk-gsel-menu button:hover { background: var(--tl-bg); }
+    body.pg-user-booking .bk-gsel-menu button.on { color: var(--tl-primary); font-weight: 600; }
+    body.pg-user-booking .bk-gsel.up .bk-gsel-menu { top: auto; bottom: calc(100% + 6px); }
+    body.pg-user-booking .bk-total { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 20px; border-bottom: 2px solid var(--tl-border); }
+    body.pg-user-booking .bk-total span { font-size: 21px; font-weight: 700; }
+    body.pg-user-booking .bk-total strong { font-size: 25px; font-weight: 700; color: var(--tl-price); white-space: nowrap; }
+    body.pg-user-booking .bk-agree { display: flex; gap: 12px; align-items: flex-start; margin: 20px 0; font-size: 14px; cursor: pointer; }
+    body.pg-user-booking .bk-agree input { width: 22px; height: 22px; flex: 0 0 22px; margin-top: 2px; accent-color: var(--tl-primary); cursor: pointer; }
+    body.pg-user-booking .bk-agree a { color: var(--tl-primary); text-decoration: underline; }
+    body.pg-user-booking .bk-submit {
+      width: 100%; border: 0; border-radius: 999px; padding: 14px; font-size: 16px; font-weight: 600;
+      background: var(--tl-price); color: #fff; transition: filter .15s, background .15s;
+    }
+    body.pg-user-booking .bk-submit:hover:not(:disabled) { filter: brightness(.92); }
+    body.pg-user-booking .bk-submit:disabled { background: var(--tl-bg); color: #9aa3b5; cursor: not-allowed; }
+
+    /* Mã giảm giá / mã giới thiệu / nút gọi */
+    body.pg-user-booking .bk-coupon { display: flex; gap: 12px; }
+    body.pg-user-booking .bk-coupon .bk-input { flex: 1; min-width: 0; text-transform: uppercase; }
+    body.pg-user-booking .bk-coupon .bk-input::placeholder { text-transform: none; }
+    body.pg-user-booking .bk-apply {
+      flex: 0 0 auto; border: 0; border-radius: 999px; padding: 0 26px; font-size: 14px; font-weight: 600;
+      background: var(--tl-primary); color: #fff; transition: filter .15s;
+    }
+    body.pg-user-booking .bk-apply:hover:not(:disabled) { filter: brightness(.92); }
+    body.pg-user-booking .bk-apply:disabled { background: #e9edf4; color: #fff; cursor: not-allowed; }
+    body.pg-user-booking .bk-coupon-msg { font-size: 12px; margin: 8px 0 0 18px; }
+    body.pg-user-booking .bk-coupon-msg.ok { color: #16a34a; }
+    body.pg-user-booking .bk-coupon-msg.err { color: #e0252b; }
+    body.pg-user-booking .bk-coupon-on { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--tl-primary-soft); border-radius: 14px; padding: 12px 16px; }
+    body.pg-user-booking .bk-coupon-on b { color: var(--tl-primary); }
+    body.pg-user-booking .bk-coupon-on button { flex: 0 0 auto; border: 0; background: none; color: #e0252b; font-size: 12px; white-space: nowrap; }
+    body.pg-user-booking .bk-line.discount b { color: #16a34a; }
+
+    /* Danh sách mã khuyến mãi của tour — xổ xuống khi bấm vào ô nhập */
+    body.pg-user-booking .bk-coupon-wrap { position: relative; }
+    body.pg-user-booking .bk-promo-dd {
+      position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 8px); max-height: 340px; overflow-y: auto;
+      background: #fff; border: 1px solid var(--tl-border); border-radius: 16px; box-shadow: 0 12px 32px rgba(16, 24, 40, .12); padding: 6px;
+    }
+    body.pg-user-booking .bk-promo-item {
+      width: 100%; border: 0; background: none; text-align: left; border-radius: 12px; padding: 10px 12px;
+      display: flex; gap: 12px; align-items: flex-start; transition: background .15s;
+    }
+    body.pg-user-booking .bk-promo-item + .bk-promo-item { margin-top: 2px; }
+    body.pg-user-booking .bk-promo-item:hover:not(:disabled), body.pg-user-booking .bk-promo-item.active { background: var(--tl-primary-soft); }
+    body.pg-user-booking .bk-promo-item:disabled { cursor: not-allowed; opacity: .55; }
+    body.pg-user-booking .bk-promo-item > i { color: var(--tl-primary); font-size: 20px; margin-top: 1px; }
+    body.pg-user-booking .bk-promo-item .code { font-weight: 700; color: var(--tl-primary); font-size: 14px; }
+    body.pg-user-booking .bk-promo-item .name { font-size: 13px; color: var(--tl-text); }
+    body.pg-user-booking .bk-promo-item .meta { font-size: 12px; color: var(--tl-muted); margin-top: 2px; }
+    body.pg-user-booking .bk-promo-item .meta.warn { color: #e0252b; }
+    body.pg-user-booking .bk-promo-item .meta.used { color: var(--tl-text); font-weight: 500; }
+    body.pg-user-booking .bk-promo-item:disabled > i { color: var(--tl-muted); }
+    body.pg-user-booking .bk-promo-empty { padding: 14px; text-align: center; color: var(--tl-muted); font-size: 13px; }
+    body.pg-user-booking .bk-coupon-login { display: flex; align-items: center; gap: 10px; background: var(--tl-bg); border-radius: 14px; padding: 12px 16px; font-size: 13px; }
+    body.pg-user-booking .bk-coupon-login i { color: var(--tl-primary); font-size: 18px; }
+    body.pg-user-booking .bk-coupon-login a { color: var(--tl-primary); font-weight: 700; text-decoration: underline; }
+    body.pg-user-booking .bk-apply.loading { pointer-events: none; opacity: .7; }
+
+    /* Đi 1 mình: công tắc phòng đơn bị khoá */
+    body.pg-user-booking .bk-single .form-check-input:disabled, body.pg-user-booking .bk-mpax .form-check-input:disabled { opacity: 1; cursor: not-allowed; }
+    body.pg-user-booking .bk-hint { color: var(--tl-muted); font-size: 12px; margin-top: 4px; white-space: nowrap; }
+
+    /* Lỗi khi gửi đơn */
+    body.pg-user-booking .bk-submit-msg { display: none; margin-top: 14px; padding: 10px 14px; border-radius: 12px; background: #fdecec; color: #c0262d; font-size: 13px; }
+    body.pg-user-booking .bk-submit-msg.show { display: block; }
+    body.pg-user-booking .bk-ref { margin-bottom: 22px; }
+    body.pg-user-booking .bk-actions { display: flex; gap: 14px; align-items: center; }
+    body.pg-user-booking .bk-call {
+      flex: 0 0 52px; height: 52px; border-radius: 50%; background: var(--tl-primary); color: #fff; font-size: 21px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    body.pg-user-booking .bk-call:hover { color: #fff; filter: brightness(.92); }
+
+    /* Xác nhận sau khi bấm "Đặt tour" */
+    body.pg-user-booking .bk-state.bk-done { color: var(--tl-text); }
+    body.pg-user-booking .bk-state.bk-done .bk-title { color: var(--tl-text); }
+    body.pg-user-booking .bk-state.bk-done a.bk-btn-ghost { background: var(--tl-bg); color: var(--tl-text); }
+    body.pg-user-booking .bk-state.bk-done .bk-done-icon { font-size: 56px; color: #16a34a; opacity: 1; }
+    body.pg-user-booking .bk-done p { margin-bottom: 8px; }
+    body.pg-user-booking .bk-done-total { color: var(--tl-price); font-size: 18px; }
+    body.pg-user-booking .bk-done .bk-btn { display: inline-block; margin-top: 16px; text-decoration: none; }
+
+    /* Đang xử lý đặt chỗ (sau khi bấm "Đặt tour", giống Vietravel): thay cả form bằng dòng chữ + thanh chạy */
+    body.pg-user-booking .bk-processing { padding: 60px 0 40px; }
+    body.pg-user-booking .bk-processing h1 { font-size: clamp(18px, 1.6vw, 24px); font-weight: 600; margin: 0 0 30px; }
+    body.pg-user-booking .bk-progress { position: relative; height: 5px; border-radius: 99px; background: #dfe5f0; overflow: hidden; }
+    body.pg-user-booking .bk-progress span {
+      position: absolute; top: 0; bottom: 0; left: 0; width: 40%; border-radius: inherit; background: var(--tl-primary);
+      animation: bk-progress 1.4s ease-in-out infinite;
+    }
+    @keyframes bk-progress { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+    @media (prefers-reduced-motion: reduce) { body.pg-user-booking .bk-progress span { animation-duration: 3s; } }
+
+    /* Đang tải / lỗi */
+    body.pg-user-booking .bk-skel { border-radius: 24px; background: linear-gradient(90deg, #eceff5 25%, #f7f9fc 50%, #eceff5 75%); background-size: 200% 100%; animation: tl-shimmer 1.2s infinite linear; }
+    body.pg-user-booking .bk-state { background: #fff; border-radius: 24px; padding: 70px 20px; text-align: center; color: var(--tl-muted); }
+    body.pg-user-booking .bk-state i { font-size: 3rem; display: block; opacity: .5; margin-bottom: 10px; }
+    body.pg-user-booking .bk-state a { display: inline-block; margin-top: 16px; border-radius: 999px; background: var(--tl-primary); color: #fff; padding: 11px 26px; font-weight: 600; }
+  

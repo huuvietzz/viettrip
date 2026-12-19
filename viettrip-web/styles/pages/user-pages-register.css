@@ -1,0 +1,142 @@
+/* Trích từ user/pages-register.html — scope pg-user-pages-register */
+
+    /* Header fixed-top nên chừa khoảng trên cho form */
+    body.pg-user-pages-register .register-main {
+      background-color: #f6f7f9;
+      padding: 130px 0 70px;
+    }
+
+    body.pg-user-pages-register .register-wrapper {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    body.pg-user-pages-register .register-card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 2px 20px rgba(0, 0, 0, .06);
+      padding: 2.5rem 3rem 2rem;
+    }
+
+    /* Ô nhập bo tròn, nền xám nhạt */
+    body.pg-user-pages-register .register-card .form-control {
+      background-color: #f1f3f5;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: .75rem 1.25rem;
+      font-size: .95rem;
+    }
+
+    body.pg-user-pages-register .register-card .form-control:focus {
+      background-color: #fff;
+      border-color: #4154f1;
+      box-shadow: 0 0 0 .2rem rgba(65, 84, 241, .12);
+    }
+
+    body.pg-user-pages-register .register-card .form-control.is-invalid {
+      background-color: #fff;
+      border-color: #dc3545;
+    }
+
+    body.pg-user-pages-register .register-card .form-label {
+      font-weight: 600;
+      font-size: .95rem;
+      margin-bottom: .5rem;
+    }
+
+    /* Nút con mắt lồng trong ô bo tròn */
+    body.pg-user-pages-register .password-wrap {
+      position: relative;
+    }
+
+    body.pg-user-pages-register .password-wrap .form-control {
+      padding-right: 3rem;
+    }
+
+    body.pg-user-pages-register .password-wrap .toggle-eye {
+      position: absolute;
+      top: 1.35rem;
+      right: 1rem;
+      transform: translateY(-50%);
+      border: 0;
+      background: transparent;
+      color: #6c757d;
+      padding: 0;
+      line-height: 1;
+      z-index: 5;
+    }
+
+    body.pg-user-pages-register .btn-pill {
+      border-radius: 999px;
+      padding: .8rem 1rem;
+      font-weight: 600;
+    }
+
+    body.pg-user-pages-register .invalid-feedback {
+      padding-left: 1.25rem;
+    }
+
+    /* Khối thông báo lỗi / thành công dạng nền hồng chữ đỏ */
+    body.pg-user-pages-register .custom-msg-box {
+      background-color: #fce4e4; /* Màu hồng nhạt */
+      color: #cc0000;          /* Chữ đỏ */
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+    }
+
+    /* THÊM MỚI */
+    body.pg-user-pages-register .custom-msg-box.msg-success {
+      background-color: #e3f8ec;
+      color: #1a7f45;
+    }
+
+    body.pg-user-pages-register .custom-msg-box i {
+      margin-right: 8px;
+      font-size: 1.1rem;
+    }
+
+    @media (max-width: 575.98px) {
+      body.pg-user-pages-register .register-main {
+        padding-top: 100px;
+      }
+
+      body.pg-user-pages-register .register-card {
+        padding: 1.75rem 1.25rem 1.5rem;
+      }
+    }
+
+    /* Nút "Hoàn tất đăng ký": CÙNG MÀU nút Đăng nhập trên menu ngang (giống trang đăng nhập).
+       JS đọc màu thật từ #header .btn-getstarted gán vào 3 biến dưới; giá trị sau dấu phẩy chỉ dùng khi không đọc được. */
+    body.pg-user-pages-register .btn-register-submit {
+      background-color: var(--reg-btn-bg, #eceff3);
+      background-image: var(--reg-btn-img, none);
+      color: var(--reg-btn-fg, #1d2433);
+      border: 0;
+      transition: filter .15s, box-shadow .15s, opacity .15s;
+    }
+    body.pg-user-pages-register .btn-register-submit:hover:not(:disabled),
+    body.pg-user-pages-register .btn-register-submit:focus-visible {
+      background-color: var(--reg-btn-bg, #eceff3);
+      color: var(--reg-btn-fg, #1d2433);
+      filter: brightness(.94);
+      box-shadow: 0 4px 12px rgba(16, 24, 40, .12);
+    }
+    /* Chưa nhập đủ thông tin: mờ đi để khách biết chưa bấm được */
+    body.pg-user-pages-register .btn-register-submit:disabled {
+      background-color: var(--reg-btn-bg, #eceff3);
+      color: var(--reg-btn-fg, #1d2433);
+      opacity: .55;
+    }
+
+    /* Ngăn nút outline-secondary đổi màu nền khi hover */
+    body.pg-user-pages-register .btn-outline-secondary:hover,
+    body.pg-user-pages-register .btn-outline-secondary:focus,
+    body.pg-user-pages-register .btn-outline-secondary:active {
+      background-color: transparent !important;
+      color: #495057 !important;
+      border-color: #6c757d !important;
+    }
+  

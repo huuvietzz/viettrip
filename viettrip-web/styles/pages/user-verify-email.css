@@ -1,0 +1,47 @@
+/* Trích từ user/verify-email.html — scope pg-user-verify-email */
+
+        body.pg-user-verify-email {
+            background-color: #f6f7f9;
+        }
+
+        body.pg-user-verify-email .verify-wrapper {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        body.pg-user-verify-email .verify-card {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, .06);
+            padding: 3rem 3rem 2.5rem;
+        }
+
+        body.pg-user-verify-email .status-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem auto;
+        }
+
+        body.pg-user-verify-email .status-icon i {
+            font-size: 2.5rem;
+            color: #fff;
+            line-height: 1;
+        }
+
+        body.pg-user-verify-email .icon-success { background-color: #2eca6a; }
+        body.pg-user-verify-email .icon-error   { background-color: #f99b24; }
+
+        body.pg-user-verify-email .btn-pill {
+            border-radius: 999px;
+            padding: .8rem 1rem;
+            font-weight: 600;
+        }
+
+        @media (max-width: 575.98px) {
+            body.pg-user-verify-email .verify-card { padding: 2rem 1.25rem; }
+        }
+    

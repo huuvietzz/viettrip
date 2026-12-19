@@ -1,0 +1,176 @@
+/* Trích từ user/pages-login.html — scope pg-user-pages-login */
+
+        /* Header fixed-top nên chừa khoảng trên cho form */
+        body.pg-user-pages-login .login-main {
+            background-color: #f6f7f9;
+            padding: 130px 0 70px;
+        }
+
+        body.pg-user-pages-login .login-wrapper {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        body.pg-user-pages-login .login-card {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, .06);
+            padding: 2.5rem 3rem 2rem;
+        }
+
+        body.pg-user-pages-login .form-control-rounded {
+            background-color: #f1f3f5;
+            border: 1px solid transparent;
+            border-radius: 999px;
+            padding: .75rem 1.25rem;
+            font-size: .95rem;
+        }
+
+        body.pg-user-pages-login .form-control-rounded:focus {
+            background-color: #fff;
+            border-color: #4154f1;
+            box-shadow: 0 0 0 .2rem rgba(65, 84, 241, .12);
+        }
+
+        body.pg-user-pages-login .form-control-rounded.is-invalid {
+            background-color: #fff;
+            border-color: #dc3545;
+        }
+
+        body.pg-user-pages-login .form-label {
+            font-weight: 600;
+            font-size: .95rem;
+            margin-bottom: .5rem;
+        }
+
+        body.pg-user-pages-login .password-wrap {
+            position: relative;
+        }
+
+        body.pg-user-pages-login .password-wrap .form-control-rounded {
+            padding-right: 3rem;
+            width: 100%;
+        }
+
+        body.pg-user-pages-login .password-wrap .toggle-eye {
+            position: absolute;
+            top: 1.35rem;
+            right: 1rem;
+            transform: translateY(-50%);
+            border: 0;
+            background: transparent;
+            color: #6c757d;
+            padding: 0;
+            line-height: 1;
+            z-index: 5;
+        }
+
+        body.pg-user-pages-login .btn-pill {
+            border-radius: 999px;
+            padding: .8rem 1rem;
+            font-weight: 600;
+        }
+
+        body.pg-user-pages-login .invalid-feedback {
+            padding-left: 1.25rem;
+        }
+
+        body.pg-user-pages-login .modal-content-rounded {
+            border-radius: 16px;
+            border: none;
+        }
+
+        body.pg-user-pages-login .modal-header-custom {
+            border-bottom: none;
+            padding: 1.5rem 1.5rem 0.5rem;
+            position: relative;
+        }
+
+        body.pg-user-pages-login .modal-header-custom .btn-close {
+            position: absolute;
+            right: 1.5rem;
+            top: 1.5rem;
+        }
+
+        body.pg-user-pages-login .modal-error-icon {
+            width: 70px;
+            height: 70px;
+            background-color: #f99b24;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem auto;
+        }
+
+        body.pg-user-pages-login .modal-error-icon i {
+            font-size: 2.5rem;
+            color: white;
+            line-height: 1;
+        }
+
+        body.pg-user-pages-login .btn-orange {
+            background-color: #f99b24;
+            color: white;
+            border-radius: 999px;
+            padding: .6rem 2.5rem;
+            font-weight: 500;
+            border: none;
+        }
+
+        body.pg-user-pages-login .btn-orange:hover {
+            background-color: #e08b1f;
+            color: white;
+        }
+
+        /* Thông báo nhỏ trong modal quên mật khẩu */
+        body.pg-user-pages-login .forgot-msg {
+            font-size: .875rem;
+        }
+
+        @media (max-width: 575.98px) {
+            body.pg-user-pages-login .login-main {
+                padding-top: 100px;
+            }
+
+            body.pg-user-pages-login .login-card {
+                padding: 1.75rem 1.25rem 1.5rem;
+            }
+        }
+
+        /* Nút "Đăng nhập": CÙNG MÀU nút Đăng nhập trên menu ngang.
+           Màu thật được JS đọc từ #header .btn-getstarted rồi gán vào 3 biến dưới (đổi màu header là nút này đổi theo);
+           giá trị sau dấu phẩy chỉ dùng khi không đọc được. */
+        body.pg-user-pages-login .btn-login-main {
+            background-color: var(--login-btn-bg, #eceff3);
+            background-image: var(--login-btn-img, none);
+            color: var(--login-btn-fg, #1d2433);
+            border: 0;
+            transition: filter .15s, box-shadow .15s;
+        }
+        body.pg-user-pages-login .btn-login-main:hover:not(:disabled),
+        body.pg-user-pages-login .btn-login-main:focus-visible {
+            background-color: var(--login-btn-bg, #eceff3);
+            color: var(--login-btn-fg, #1d2433);
+            filter: brightness(.94);
+            box-shadow: 0 4px 12px rgba(16, 24, 40, .12);
+        }
+        body.pg-user-pages-login .btn-login-main:disabled { background-color: var(--login-btn-bg, #eceff3); color: var(--login-btn-fg, #1d2433); opacity: .7; }
+        /* Nút "Lấy lại mật khẩu" chưa nhập email: mờ hơn để thấy rõ là chưa bấm được */
+        body.pg-user-pages-login #forgotSubmitBtn:disabled { opacity: .55; }
+
+        /* Nút "Đăng ký ngay": viền + chữ màu chủ đạo của trang, nền trắng → phụ, không tranh với nút Đăng nhập */
+        body.pg-user-pages-login .btn-register {
+            background: #fff;
+            color: var(--accent-color, #0a5bd3);
+            border: 1px solid var(--accent-color, #0a5bd3);
+            transition: background-color .15s, color .15s;
+        }
+        body.pg-user-pages-login .btn-register:hover,
+        body.pg-user-pages-login .btn-register:focus-visible,
+        body.pg-user-pages-login .btn-register:active {
+            background: color-mix(in srgb, var(--accent-color, #0a5bd3) 8%, #fff);
+            color: var(--accent-color, #0a5bd3);
+            border-color: var(--accent-color, #0a5bd3);
+        }
+    

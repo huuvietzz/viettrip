@@ -1,0 +1,200 @@
+/* Trích từ admin/bookings.html — scope pg-admin-bookings */
+
+    /* ===== PAGINATION ===== */
+    body.pg-admin-bookings .custom-pagination-wrapper {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 2px 4px; flex-wrap: wrap; gap: 10px;
+    }
+    body.pg-admin-bookings .pagination-info { font-size: .82rem; color: #6c757d; white-space: nowrap; }
+    body.pg-admin-bookings .pagination-info span { font-weight: 600; color: #333; }
+    body.pg-admin-bookings .custom-pagination { display: flex; align-items: center; gap: 4px; list-style: none; margin: 0; padding: 0; }
+    body.pg-admin-bookings .custom-pagination .page-item { display: flex; }
+    body.pg-admin-bookings .custom-pagination .page-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 34px; height: 34px; padding: 0 10px;
+      font-size: .82rem; font-weight: 500; color: #4154f1;
+      background: #fff; border: 1.5px solid #c8cef7; border-radius: 6px;
+      cursor: pointer; transition: background .15s, border-color .15s; line-height: 1; user-select: none;
+    }
+    body.pg-admin-bookings .custom-pagination .page-btn:hover:not(.active):not(.disabled):not(.ellipsis) { background: #eef0fd; border-color: #4154f1; }
+    body.pg-admin-bookings .custom-pagination .page-btn.active {
+      background: #4154f1; border-color: #4154f1; color: #fff; font-weight: 700;
+      box-shadow: 0 2px 8px rgba(65, 84, 241, .25); pointer-events: none;
+    }
+    body.pg-admin-bookings .custom-pagination .page-btn.disabled { color: #b8bfd8; border-color: #e6e9f5; background: #f7f8fc; pointer-events: none; }
+    body.pg-admin-bookings .custom-pagination .page-btn.ellipsis { border: none; background: transparent; color: #9aa0bc; pointer-events: none; min-width: 24px; }
+
+    /* ===== LOADING OVERLAY ===== */
+    body.pg-admin-bookings .table-wrapper { position: relative; }
+    body.pg-admin-bookings #tableLoadingOverlay {
+      display: none; position: absolute; inset: 0;
+      background: rgba(255, 255, 255, .7); z-index: 10;
+      align-items: center; justify-content: center;
+    }
+    body.pg-admin-bookings #tableLoadingOverlay.show { display: flex; }
+
+    body.pg-admin-bookings .code-text {
+      background: #f1f3f9; color: #5a6a85; padding: 2px 6px;
+      border-radius: 4px; font-size: .8rem; font-family: monospace; white-space: nowrap;
+    }
+    body.pg-admin-bookings .price-text { font-weight: 600; color: #333; white-space: nowrap; }
+
+    /* Tên tour dài: tối đa 2 dòng */
+    body.pg-admin-bookings .tour-name {
+      display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
+      overflow: hidden; overflow-wrap: anywhere;
+      max-width: 300px; line-height: 1.35; font-weight: 600; color: #212529;
+    }
+
+    /* ===== NGÀY ĐI / VỀ ===== */
+    body.pg-admin-bookings .date-main { font-weight: 600; color: #212529; white-space: nowrap; }
+    body.pg-admin-bookings .date-sub  { font-size: .78rem; color: #6c757d; white-space: nowrap; }
+
+    /* ===== BADGE TRẠNG THÁI ===== */
+    body.pg-admin-bookings .st-badge {
+      display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+      padding: 3px 10px; border-radius: 999px; font-size: .78rem; font-weight: 600;
+    }
+    body.pg-admin-bookings .st-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+    /* ===== NÚT LỌC + CHIP BỘ LỌC ===== */
+    body.pg-admin-bookings .btn-filter { position: relative; height: 31px; width: 38px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+    body.pg-admin-bookings .btn-filter .filter-count {
+      position: absolute; top: -7px; right: -7px; font-size: .68rem; min-width: 18px;
+      padding: 2px 5px; border-radius: 10px;
+    }
+    body.pg-admin-bookings .active-filter-bar {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+      padding: 10px 2px; border-top: 1px solid #ebeef4; font-size: .85rem; color: #555;
+    }
+    body.pg-admin-bookings .filter-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #eef0fd; color: #4154f1; border: 1px solid #d5dafb;
+      border-radius: 6px; padding: 2px 4px 2px 10px; font-size: .8rem;
+    }
+    body.pg-admin-bookings .filter-chip button { border: 0; background: none; color: inherit; padding: 0 4px; line-height: 1; }
+    body.pg-admin-bookings .filter-chip button:hover { color: #dc3545; }
+    body.pg-admin-bookings .btn-clear-all { border: 0; background: none; color: #6c757d; margin-left: auto; padding: 2px 6px; }
+    body.pg-admin-bookings .btn-clear-all:hover { color: #dc3545; }
+
+    /* ===== Ô CHỌN CÓ TÌM KIẾM (Choices.js) — giống form-select của Bootstrap ===== */
+    body.pg-admin-bookings .modal .choices { margin-bottom: 0; }
+    body.pg-admin-bookings .modal .choices__inner {
+      min-height: 38px; padding: 4px 10px; background: #fff;
+      border: 1px solid #dee2e6; border-radius: .375rem; font-size: 1rem;
+    }
+    body.pg-admin-bookings .modal .choices.is-disabled .choices__inner { background: #e9ecef; }
+    body.pg-admin-bookings .modal .choices.is-focused .choices__inner,
+    body.pg-admin-bookings .modal .choices.is-open .choices__inner { border-color: #86b7fe; box-shadow: 0 0 0 .25rem rgba(13, 110, 253, .15); }
+    body.pg-admin-bookings .modal .choices__list--single { padding: 4px 16px 4px 2px; }
+    body.pg-admin-bookings .modal .choices__placeholder { opacity: 1; color: #6c757d; }
+    body.pg-admin-bookings .modal .choices__list--dropdown, body.pg-admin-bookings .modal .choices__list[aria-expanded] {
+      border-radius: .375rem; box-shadow: 0 6px 20px rgba(0, 0, 0, .1); z-index: 20;
+    }
+    body.pg-admin-bookings .modal .choices__list--dropdown .choices__item--selectable.is-highlighted { background: #eef0fd; }
+    body.pg-admin-bookings .modal .choices__input--cloned { font-size: .95rem; }
+    body.pg-admin-bookings .modal .choices[data-type*=select-one] .choices__button { opacity: .5; margin-right: 22px; }
+    body.pg-admin-bookings .modal .choices[data-type*=select-one] .choices__button:hover { opacity: 1; }
+    body.pg-admin-bookings .modal .is-invalid-choices .choices__inner { border-color: #dc3545; }
+
+    /* ===== SẮP XẾP THEO CỘT ===== */
+    body.pg-admin-bookings .sort-btn {
+      border: 0; background: none; padding: 0; font: inherit; font-weight: inherit; color: inherit;
+      display: inline-flex; align-items: center; gap: 4px; cursor: pointer; white-space: nowrap;
+    }
+    body.pg-admin-bookings .sort-btn:hover { color: #4154f1; }
+    body.pg-admin-bookings .sort-btn:focus-visible { outline: 2px solid #4154f1; outline-offset: 2px; border-radius: 4px; }
+    body.pg-admin-bookings .sort-btn .sort-icon { font-size: .8rem; color: #adb5bd; opacity: 0; transition: opacity .15s; }
+    body.pg-admin-bookings .sort-btn:hover .sort-icon { opacity: .6; }
+    body.pg-admin-bookings .sort-btn.sort-active { color: #4154f1; }
+    body.pg-admin-bookings .sort-btn.sort-active .sort-icon { opacity: 1; color: #4154f1; font-size: 1rem; }
+
+    body.pg-admin-bookings #bookingTable th { white-space: nowrap; }
+
+    /* ===== FORM THÊM / SỬA ===== */
+    body.pg-admin-bookings .form-label .req { color: #dc3545; }
+    body.pg-admin-bookings .readonly-box {
+      min-height: 38px; padding: 6px 12px; border-radius: .375rem;
+      background: #f4f6fa; border: 1px dashed #d3d9e4; color: #333; font-weight: 600;
+      display: flex; align-items: center;
+    }
+    body.pg-admin-bookings .field-hint { font-size: .78rem; color: #6c757d; margin-top: 4px; }
+    body.pg-admin-bookings .section-label {
+      font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+      color: #8a94a6; margin: 6px 0 -4px;
+    }
+
+    /* ===== BADGE TRẠNG THÁI ĐƠN / THANH TOÁN ===== */
+    body.pg-admin-bookings .st-pending   { background: #fff4e5; color: #b25e00; }
+    body.pg-admin-bookings .st-confirmed { background: #e8eefc; color: #2948b8; }
+    body.pg-admin-bookings .st-completed { background: #e7f6ec; color: #1e7e43; }
+    body.pg-admin-bookings .st-cancelled { background: #fdecee; color: #c12a3a; }
+    body.pg-admin-bookings .st-paid      { background: #e7f6ec; color: #1e7e43; }
+    body.pg-admin-bookings .st-unpaid    { background: #fff8e1; color: #a86a00; }
+    body.pg-admin-bookings .st-refunded  { background: #eef0f3; color: #5f6b7a; }
+
+    /* Đơn đã huỷ: làm mờ dữ liệu, gạch tiền */
+    body.pg-admin-bookings tr.row-cancelled td:not(:last-child) { opacity: .6; }
+
+    /* ===== NÚT 3 CHẤM + MENU HÀNH ĐỘNG ===== */
+    body.pg-admin-bookings .btn-action-menu {
+      width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center; color: #6c757d; font-size: 1.1rem;
+    }
+    body.pg-admin-bookings .btn-action-menu:hover, body.pg-admin-bookings .btn-action-menu[aria-expanded="true"] { background: #eef0fd; color: #4154f1; }
+    body.pg-admin-bookings .action-menu { min-width: 170px; padding: 6px; font-size: .88rem; border: 1px solid #e6e9f0; border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(16, 24, 40, .12); }
+    body.pg-admin-bookings .action-menu .dropdown-item { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 6px; }
+    body.pg-admin-bookings .action-menu .dropdown-item:hover { background: #f4f6fb; }
+    body.pg-admin-bookings .action-menu .dropdown-item.text-danger:hover { background: #fdecee; color: #c12a3a; }
+    body.pg-admin-bookings .action-menu .dropdown-item i { width: 16px; text-align: center; }
+    body.pg-admin-bookings .action-menu .dropdown-divider { margin: 4px 0; }
+    body.pg-admin-bookings .money-cancelled { text-decoration: line-through; color: #9e9e9e !important; }
+
+    body.pg-admin-bookings .guest-pill {
+      display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+      background: #f4f6fa; border: 1px solid #e3e7ef; color: #495057;
+      padding: 2px 10px; border-radius: 999px; font-size: .8rem; font-weight: 600;
+    }
+    /* Tên tour 1 dòng, dài thì "...", di chuột vào hiện đủ tên (title) */
+    /* Tên tour xuống dòng trong cột hẹp, tối đa 3 dòng rồi "...", di chuột vào hiện đủ tên (title) */
+    body.pg-admin-bookings .tour-ellipsis {
+      display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3;
+      overflow: hidden; overflow-wrap: anywhere; width: 180px; line-height: 1.45; font-weight: 600; color: #212529; cursor: default;
+    }
+    body.pg-admin-bookings .contact-name { font-weight: 600; color: #212529; max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+
+    /* ===== NÚT XUẤT EXCEL ===== */
+    body.pg-admin-bookings .btn-export {
+      background: #e8f5e9; color: #2e7d32; border: 1.5px solid #a5d6a7;
+      font-size: .85rem; font-weight: 600; padding: 6px 14px; border-radius: 6px;
+      display: inline-flex; align-items: center; gap: 6px; transition: all .15s;
+    }
+    body.pg-admin-bookings .btn-export:hover { background: #c8e6c9; border-color: #66bb6a; color: #2e7d32; }
+
+    /* ===== MODAL CHI TIẾT ===== */
+    body.pg-admin-bookings .detail-head { display: flex; align-items: flex-start; gap: 16px; flex-wrap: wrap; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid #ebeef4; }
+    body.pg-admin-bookings .detail-label { font-size: .78rem; color: #6c757d; margin-bottom: 2px; }
+    body.pg-admin-bookings .detail-value { font-weight: 600; color: #333; font-size: .92rem; overflow-wrap: anywhere; }
+    body.pg-admin-bookings .detail-section-title {
+      font-size: .75rem; font-weight: 700; letter-spacing: .5px; text-transform: uppercase;
+      color: #4154f1; margin-bottom: 10px;
+    }
+    body.pg-admin-bookings .money-row { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; font-size: .9rem; }
+    body.pg-admin-bookings .money-row .text-muted { white-space: nowrap; }
+    body.pg-admin-bookings .money-row.total { border-top: 1.5px solid #dee2e6; margin-top: 6px; padding-top: 10px; font-weight: 700; font-size: 1rem; color: #4154f1; }
+    body.pg-admin-bookings .pax-row { display: flex; align-items: center; gap: 10px; padding: 9px 12px; background: #f8f9fa; border-radius: 6px; margin-bottom: 6px; }
+    body.pg-admin-bookings .pax-index {
+      width: 26px; height: 26px; border-radius: 50%; background: #e8eaf6; color: #4154f1; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; font-size: .76rem; font-weight: 700;
+    }
+    body.pg-admin-bookings .pax-tag { font-size: .7rem; padding: 1px 8px; border-radius: 999px; font-weight: 600; white-space: nowrap; }
+    body.pg-admin-bookings .pax-tag.single { background: #e0f7fa; color: #00695c; }
+    body.pg-admin-bookings .pax-tag.type   { background: #eef0fd; color: #4154f1; }
+
+    /* ===== MODAL SỬA: KHỐI HÀNH KHÁCH ===== */
+    body.pg-admin-bookings .edit-pax { border: 1px solid #e6e9f0; border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; }
+    body.pg-admin-bookings .edit-pax-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-weight: 600; font-size: .9rem; }
+    body.pg-admin-bookings .edit-pax .form-label { font-size: .82rem; margin-bottom: 4px; }
+  
