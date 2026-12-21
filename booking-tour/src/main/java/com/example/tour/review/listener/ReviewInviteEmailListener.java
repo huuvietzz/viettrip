@@ -32,8 +32,8 @@ public class ReviewInviteEmailListener {
 
     private final EmailService emailService;
 
-    @Value("${app.base-url}")
-    private String baseUrl;
+    @Value("${app.frontend-url}")
+    private String frontendUrl;
 
     @Value("${app.company.hotline:+84 123 456 789}")
     private String hotline;
@@ -54,7 +54,7 @@ public class ReviewInviteEmailListener {
     }
 
     private String reviewUrl(BookingCompletedEvent e, Integer rating) {
-        String url = baseUrl + "/user/review.html?code=" + enc(e.getBookingCode()) + "&token=" + enc(e.getPaymentToken());
+        String url = frontendUrl + "/user/review.html?code=" + enc(e.getBookingCode()) + "&token=" + enc(e.getPaymentToken());
         return rating == null ? url : url + "&rating=" + rating;
     }
 

@@ -29,8 +29,8 @@ public class ForgotPasswordService {
     private final PasswordEncoder passwordEncoder;
     private final EmailService emailService;
 
-    @Value("${app.base-url}")
-    private String baseUrl;
+    @Value("${app.frontend-url}")
+    private String frontendUrl;
 
     // nhấn quên mật khẩu -> nhập email -> nhấn gửi
     @Transactional
@@ -54,7 +54,7 @@ public class ForgotPasswordService {
         resetToken.setUsed(false);
         tokenRepository.save(resetToken);
 
-        String resetLink = baseUrl + "/user/reset-password.html?token=" + resetToken.getToken();
+        String resetLink = frontendUrl + "/user/reset-password.html?token=" + resetToken.getToken();
         emailService.sendPasswordResetEmail(user.getEmail(), resetLink);
 
         return new MessageResponse(

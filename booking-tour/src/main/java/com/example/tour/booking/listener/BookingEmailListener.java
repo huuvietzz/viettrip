@@ -43,8 +43,8 @@ public class BookingEmailListener {
 
     private final EmailService emailService;
 
-    @Value("${app.base-url}")
-    private String baseUrl;
+    @Value("${app.frontend-url}")
+    private String frontendUrl;
 
     @Value("${app.company.hotline:+84 123 456 789}")
     private String hotline;
@@ -78,7 +78,7 @@ public class BookingEmailListener {
     // =====================================================================
     /** Link trang đơn hàng / thanh toán — kèm token để mở được trên mọi thiết bị, không cần đăng nhập */
     private String bookingUrl(BookingResponse b) {
-        String url = baseUrl + "/user/payment.html?code=" + URLEncoder.encode(b.getBookingCode(), StandardCharsets.UTF_8);
+        String url = frontendUrl + "/payment?code=" + URLEncoder.encode(b.getBookingCode(), StandardCharsets.UTF_8);
         if (b.getPaymentToken() != null) {
             url += "&token=" + URLEncoder.encode(b.getPaymentToken(), StandardCharsets.UTF_8);
         }
@@ -113,7 +113,7 @@ public class BookingEmailListener {
 
                 <!-- Thẻ chính: nền xanh chuyển tím (Gmail không hỗ trợ gradient thì dùng màu nền background-color) -->
                 <div style="background-color:#0b5f8a;background-image:linear-gradient(135deg,#0e8ba8 0%%,#0b4f9c 55%%,#6a2c8e 100%%);
-                            border-radius:20px;padding:28px 30px;color:#fff">
+                            border-radius:20px;padding:24px 22px;color:#fff">
                   <div style="font-size:22px;font-weight:bold;line-height:1.35;margin-bottom:14px">
                     Thông tin đặt chỗ tour trọn gói của Quý khách đã sẵn sàng!</div>
                   <div style="font-size:14px;line-height:1.6">
@@ -122,22 +122,23 @@ public class BookingEmailListener {
                     Quý khách vui lòng xem kỹ thông tin chi tiết ngay sau đây.
                   </div>
 
-                  <table style="width:100%%;margin-top:20px;border-collapse:separate;background:rgba(255,255,255,.12);
-                                border:1px solid rgba(255,255,255,.35);border-radius:14px" cellpadding="0" cellspacing="0">
-                    <tr>
-                      <td style="padding:20px 22px;vertical-align:top">
-                        <div style="font-size:13px;letter-spacing:1px;opacity:.9">&#127915; MÃ ĐẶT CHỖ</div>
-                        <div style="font-size:28px;font-weight:bold;margin:6px 0 8px;letter-spacing:1px">%s</div>
-                        <div style="font-size:12px;opacity:.85;line-height:1.5">Hãy chuẩn bị Mã đặt chỗ khi cần liên hệ bộ phận hỗ trợ VietTrip.</div>
-                        <a href="%s" style="display:inline-block;margin-top:16px;background:#ffffff;color:#0b4f9c;text-decoration:none;
-                                  font-weight:bold;font-size:14px;padding:11px 22px;border-radius:10px">Quản lý đặt chỗ của tôi</a>
-                      </td>
-                      <td style="padding:20px 22px 20px 0;width:130px;vertical-align:middle;text-align:right">
-                        <img src="cid:bookingQr" width="120" height="120" alt="QR đơn %s"
-                             style="display:block;margin-left:auto;background:#fff;border-radius:10px;padding:6px">
-                      </td>
-                    </tr>
-                  </table>
+                  <div style="margin-top:20px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);
+                                            border-radius:14px;padding:18px 20px;font-size:0">
+                                  <!--[if mso]><table role="presentation" width="100%%"><tr><td valign="middle"><![endif]-->
+                                  <div style="display:inline-block;vertical-align:middle;width:100%%;max-width:370px;font-size:14px">
+                                    <div style="font-size:13px;letter-spacing:1px;opacity:.9">&#127915; MÃ ĐẶT CHỖ</div>
+                                    <div style="font-size:26px;font-weight:bold;margin:6px 0 8px;letter-spacing:.5px;word-break:break-all">%s</div>
+                                    <div style="font-size:12px;opacity:.85;line-height:1.5">Hãy chuẩn bị Mã đặt chỗ khi cần liên hệ bộ phận hỗ trợ VietTrip.</div>
+                                    <a href="%s" style="display:inline-block;margin-top:16px;background:#ffffff;color:#0b4f9c;text-decoration:none;
+                                              font-weight:bold;font-size:14px;padding:11px 22px;border-radius:10px">Quản lý đặt chỗ của tôi</a>
+                                  </div>
+                                  <!--[if mso]></td><td valign="middle" width="140"><![endif]-->
+                                  <div style="display:inline-block;vertical-align:middle;width:132px;padding-top:14px;font-size:14px">
+                                    <img src="cid:bookingQr" width="120" height="120" alt="QR đơn %s"
+                                         style="display:block;background:#fff;border-radius:10px;padding:6px">
+                                  </div>
+                                  <!--[if mso]></td></tr></table><![endif]-->
+                  </div>
                 </div>
 
                 <div style="background:#fff;border-radius:20px;margin-top:18px;padding:24px 28px;font-size:14px;line-height:1.6">

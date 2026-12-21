@@ -37,8 +37,8 @@ public class AuthService {
     private final EmailService emailService;
 
 
-    @Value("${app.base-url}")
-    private String baseUrl;
+    @Value("${app.frontend-url}")
+    private String frontendUrl;
 
     private static final int VERIFY_TOKEN_HOURS = 24;
 
@@ -93,7 +93,7 @@ public class AuthService {
         tokenRepository.save(token);
 
         // Trỏ vào TRANG HTML, không trỏ vào API. Trang đó sẽ fetch() tới API.
-        String verifyLink = baseUrl + "/user/verify-email.html?token=" + token.getToken();
+        String verifyLink = frontendUrl + "/user/verify-email.html?token=" + token.getToken();
         emailService.sendVerificationEmail(user.getEmail(), user.getFullName(), verifyLink);
     }
 
