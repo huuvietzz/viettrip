@@ -181,7 +181,7 @@ export default function LocationsView() {
 
   return (
     <main id="main" className="main">
-      <BodyClass name="pg-admin-categories" />
+      <BodyClass name="pg-admin-locations" />
       <PageTitle title="Quản lý điểm đến" crumbs={['Sản phẩm', 'Điểm đến']} />
       <section className="section">
         <div className="card">

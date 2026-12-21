@@ -88,8 +88,7 @@ export async function downloadFile(url: string, token: string | null, fallbackNa
   }
   const blob = await res.blob();
   const cd = res.headers.get('Content-Disposition') || '';
-  const m = /filename\*=UTF-8''([^;]+)|filename="?([^";]+)"?/i.exec(cd);
-  const name = m ? decodeURIComponent(m[1] || m[2]) : fallbackName;
+  const name = fileNameFrom(cd) || fallbackName;
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = name;
@@ -97,4 +96,19 @@ export async function downloadFile(url: string, token: string | null, fallbackNa
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+/**
+ * Lấy tên file từ Content-Disposition. Spring gửi cả 2 dạng:
+ *   filename="=?UTF-8?Q?Phieu=5Fdat...?="; filename*=UTF-8''Phieu_dat_tour_160.pdf
+ * Ưu tiên filename* (RFC 5987); bỏ qua filename dạng "=?UTF-8?Q?...?=" (RFC 2047, trình duyệt không tự giải)
+ */
+function fileNameFrom(cd: string): string | null {
+  const star = /filename\*\s*=\s*(?:UTF-8|utf-8)''([^;]+)/i.exec(cd);
+  if (star) {
+    try { return decodeURIComponent(star[1].trim().replace(/^"|"$/g, '')); } catch { /* bỏ qua */ }
+  }
+  const plain = /filename\s*=\s*"?([^";]+)"?/i.exec(cd);
+  if (plain && !plain[1].startsWith('=?')) return plain[1].trim();
+  return null;
 }
