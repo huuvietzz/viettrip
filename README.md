@@ -106,4 +106,4 @@ Mở `http://localhost:3000`. Frontend tự chuyển tiếp `/api/*` sang `http:
 | Database | **TiDB Cloud** Starter | Tương thích MySQL, kết nối TLS cổng 4000 |
 | Cache | **Upstash** Redis | TLS |
 | Ảnh | **Cloudinary** | `STORAGE_TYPE=cloudinary` |
-| Email | **Brevo** HTTP API | `MAIL_PROVIDER=brevo` (gói free của Render chặn cổng SMTP) |
+| Email | **Brevo** HTTP API | `MAIL_PROVIDER=brevo` |
