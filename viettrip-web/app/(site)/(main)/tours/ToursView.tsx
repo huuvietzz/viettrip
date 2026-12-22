@@ -184,6 +184,15 @@ export default function ToursView() {
       .finally(() => { if (seq === calSeq.current) setCalLoading(false); });
   }, [filters, calMonth]);
 
+  // Điện thoại / máy tính bảng: bộ lọc mở thành tấm che toàn màn hình → khoá cuộn trang phía sau
+  useEffect(() => {
+    const lock = filterOpen && window.matchMedia('(max-width: 991.98px)').matches;
+    document.body.classList.toggle('tl-sheet-lock', lock);
+    return () => document.body.classList.remove('tl-sheet-lock');
+  }, [filterOpen]);
+  const activeFilterCount = (filters.departure ? 1 : 0) + filters.destinations.length + (filters.date ? 1 : 0)
+    + filters.classes.length + (filters.minPrice > PRICE_MIN || filters.maxPrice < PRICE_MAX ? 1 : 0);
+
   /** Bộ lọc bên trái đổi → đồng bộ thanh tìm kiếm */
   function applyFilters(next: Filters) {
     setFilters(next);
@@ -291,11 +300,13 @@ export default function ToursView() {
                 <span><i className="bi bi-sliders me-2" />Bộ lọc</span>
                 <i className="bi bi-chevron-down" />
               </button>
-              <div className={cx('collapse d-lg-block', filterOpen && 'show')}>
+              {filterOpen && <div className="tl-sheet-backdrop d-lg-none" onClick={() => setFilterOpen(false)} />}
+              <div className={cx('collapse d-lg-block tl-sheet', filterOpen && 'show')}>
                 <div className="tl-filter">
                   <div className="tl-filter-head">
                     <h5><i className="bi bi-sliders me-2" />Bộ lọc</h5>
                     <button type="button" className="tl-link-btn" onClick={resetFilters}>Đặt lại</button>
+                    <button type="button" className="tl-sheet-close d-lg-none" aria-label="Đóng bộ lọc" onClick={() => setFilterOpen(false)}><i className="bi bi-x-lg" /></button>
                   </div>
 
                   <div className="tl-filter-section">
@@ -397,6 +408,11 @@ export default function ToursView() {
                     </div>
                   </div>
                 </div>
+                <div className="tl-sheet-foot d-lg-none">
+                  <button type="button" onClick={() => setFilterOpen(false)}>
+                    {total === null ? 'Xem kết quả' : `Xem ${total} chương trình tour`}
+                  </button>
+                </div>
               </div>
             </aside>
 
@@ -435,6 +451,9 @@ export default function ToursView() {
                   <p>{calTotal != null ? `${calTotal} lịch khởi hành sắp tới` : ''}</p>
                 </div>
                 <div className="tl-sort">
+                  <button type="button" className="tl-filter-btn-m d-lg-none" onClick={() => setFilterOpen(true)}>
+                    <i className="bi bi-sliders" />Lọc{activeFilterCount > 0 && <span className="tl-filter-badge">{activeFilterCount}</span>}
+                  </button>
                   <span id="sortTitle">Sắp xếp theo:</span>
                   <div ref={sortDD.rootRef} className={cx('tl-dd', sortDD.open && 'open')}>
                     <button type="button" className="tl-dd-toggle" aria-haspopup="listbox" aria-expanded={sortDD.open}

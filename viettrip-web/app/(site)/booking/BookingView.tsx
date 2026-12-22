@@ -193,6 +193,16 @@ export default function BookingView() {
   const discount = coupon ? Math.min(Number(coupon.discountAmount) || 0, cost.temp) : 0;
   const total = cost.temp - discount;
 
+  // Điện thoại: thanh tổng tiền dính đáy, ẩn khi khung "Tổng tiền" thật đã hiện trên màn hình
+  const [totalVisible, setTotalVisible] = useState(false);
+  const totalIo = useRef<IntersectionObserver | null>(null);
+  const totalCardRef = useCallback((el: HTMLDivElement | null) => {
+    totalIo.current?.disconnect();
+    if (!el) return;
+    totalIo.current = new IntersectionObserver(([e]) => setTotalVisible(e.isIntersecting), { threshold: 0.1 });
+    totalIo.current.observe(el);
+  }, []);
+
   /* ===== Mã giảm giá ===== */
   const checkCoupon = useCallback((code: string, amount: number) => api<{ promotionId: number; promotionCode: string; promotionName?: string; discountAmount: number }>(
     '/api/user/promotions/check', { method: 'POST', auth: true, body: { promotionCode: code, tourId, orderAmount: amount } }), [tourId]);
@@ -593,7 +603,7 @@ export default function BookingView() {
                     </div>
                   </div>
 
-                  <div className="bk-total-card">
+                  <div className="bk-total-card" ref={totalCardRef}>
                     <div className="bk-sub-line"><span>Tạm tính</span><b>{fmtMoney(cost.temp)}</b></div>
                     <div className="bk-sub-line"><span>Giảm giá</span><b>{discount ? '- ' + fmtMoney(discount) : '0 ₫'}</b></div>
                     <div className="bk-total"><span>Tổng tiền</span><strong>{fmtMoney(total)}</strong></div>
@@ -611,6 +621,14 @@ export default function BookingView() {
                   </div>
                 </div>
               </aside>
+
+              <div className={cx('bk-mbar', totalVisible && 'hide')} aria-hidden={totalVisible}>
+                <div className="bk-mbar-total"><small>Tổng tiền</small><strong>{fmtMoney(total)}</strong></div>
+                <button type="button" tabIndex={totalVisible ? -1 : 0}
+                  onClick={() => document.querySelector('.bk-total-card')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}>
+                  Tiếp tục
+                </button>
+              </div>
             </form>
           )}
         </div>

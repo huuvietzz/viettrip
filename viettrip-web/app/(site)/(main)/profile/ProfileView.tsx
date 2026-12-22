@@ -224,6 +224,8 @@ function FavoritesTab({ active }: { active: boolean }) {
 export default function ProfileView() {
   const router = useRouter();
   const [tab, setTab] = useState<Tab>('info');
+  // Điện thoại: /profile (không có #...) là trang MENU tài khoản; có #tab là trang con. Máy tính bỏ qua cờ này.
+  const [atMenu, setAtMenu] = useState(true);
   const [loadErr, setLoadErr] = useState<string | null>(null);
   const [original, setOriginal] = useState<Profile | null>(null);
   const [form, setForm] = useState({ fullName: '', phoneNumber: '', address: '', dateOfBirth: '', gender: '' });
@@ -250,15 +252,30 @@ export default function ProfileView() {
   useEffect(() => {
     const fromHash = () => {
       const h = location.hash.slice(1) as Tab;
-      if (TABS.some(t => t.key === h)) setTab(h);
+      if (TABS.some(t => t.key === h)) { setTab(h); setAtMenu(false); }
+      else { setTab('info'); setAtMenu(true); }
     };
     fromHash();
     window.addEventListener('hashchange', fromHash);
     return () => window.removeEventListener('hashchange', fromHash);
   }, []);
   function selectTab(t: Tab) {
+    const fromMenu = atMenu;
     setTab(t);
-    if (location.hash !== '#' + t) history.replaceState(null, '', '#' + t);
+    setAtMenu(false);
+    window.scrollTo(0, 0);
+    if (location.hash !== '#' + t) {
+      // Từ menu (điện thoại) mở trang con → thêm vào lịch sử để nút Back của máy quay về menu
+      if (fromMenu && window.matchMedia('(max-width: 991.98px)').matches) history.pushState(null, '', '#' + t);
+      else history.replaceState(null, '', '#' + t);
+      window.dispatchEvent(new HashChangeEvent('hashchange'));   // báo cho thanh điều hướng dưới (mobile)
+    }
+  }
+  /** Nút "‹ Tài khoản" trên điện thoại: về trang menu */
+  function backToMenu() {
+    history.replaceState(null, '', '/profile');
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+    window.scrollTo(0, 0);
   }
 
   const fill = useCallback((u: Profile) => {
@@ -388,7 +405,7 @@ export default function ProfileView() {
   return (
     <main className="main">
       <BodyClass name="profile-page pg-user-profile" />
-      <div className="container py-4">
+      <div className={cx('container py-4', atMenu ? 'pf-at-menu' : 'pf-at-page')}>
         {!original ? (
           <div className="text-center py-5">
             {loadErr ? <p className="text-danger mb-0">{loadErr}</p> : <>
@@ -424,16 +441,28 @@ export default function ProfileView() {
                 </div>
                 <div className="profile-nav nav flex-column" role="tablist">
                   {TABS.map(t => (
-                    <button key={t.key} className={cx('nav-link', tab === t.key && 'active')} type="button" role="tab" aria-selected={tab === t.key} onClick={() => selectTab(t.key)}>
-                      <i className={`bi ${t.icon}`} /> {t.label}
+                    <button key={t.key} data-tab={t.key} className={cx('nav-link', tab === t.key && 'active')} type="button" role="tab" aria-selected={tab === t.key} onClick={() => selectTab(t.key)}>
+                      <i className={`bi ${t.icon}`} /> {t.label}<i className="bi bi-chevron-right pf-chev" aria-hidden="true" />
                     </button>
                   ))}
-                  <button className="nav-link text-danger" type="button" onClick={() => setLogoutOpen(true)}><i className="bi bi-box-arrow-right" /> Đăng xuất</button>
+                  <button className="nav-link text-danger pf-logout" type="button" onClick={() => setLogoutOpen(true)}><i className="bi bi-box-arrow-right" /> Đăng xuất</button>
+                </div>
+                {/* Chỉ hiện ở menu tài khoản trên điện thoại */}
+                <div className="pf-more d-lg-none">
+                  <div className="pf-more-title">Hỗ trợ</div>
+                  <a href="tel:+84123456789"><i className="bi bi-telephone" />Hotline: +84 123 456 789<i className="bi bi-chevron-right pf-chev" /></a>
+                  <Link href="/contact"><i className="bi bi-chat-dots" />Liên hệ<i className="bi bi-chevron-right pf-chev" /></Link>
+                  <Link href="/about"><i className="bi bi-info-circle" />Về chúng tôi<i className="bi bi-chevron-right pf-chev" /></Link>
+                  <Link href="/terms"><i className="bi bi-file-text" />Điều khoản dịch vụ<i className="bi bi-chevron-right pf-chev" /></Link>
+                  <Link href="/privacy"><i className="bi bi-shield-check" />Chính sách bảo mật<i className="bi bi-chevron-right pf-chev" /></Link>
                 </div>
               </div>
             </div>
 
             <div className="col-lg-9">
+              <button type="button" className="pf-back d-lg-none" onClick={backToMenu}>
+                <i className="bi bi-chevron-left" />Tài khoản
+              </button>
               <div className="tab-content">
                 {tab === 'info' && (
                   <div className="tab-pane fade show active" role="tabpanel">

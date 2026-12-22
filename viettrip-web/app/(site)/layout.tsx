@@ -21,6 +21,8 @@ const CSS = [
   '/assets/css/tour-card.css',
   '/assets/css/search-controls.css',
   '/assets/css/chatbot.css',
+  '/assets/css/bottom-nav.css',
+  '/assets/css/mobile.css',
 ];
 
 export default function SiteRootLayout({ children }: { children: React.ReactNode }) {

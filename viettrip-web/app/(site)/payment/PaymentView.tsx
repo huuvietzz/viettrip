@@ -224,6 +224,16 @@ export default function PaymentView() {
   const b = booking;
   const deadline = b ? parseLocal(b.paymentDeadline) : null;
   const total = Number(b?.totalAmount) || 0;
+
+  // Điện thoại: thanh "Cần thanh toán" dính đáy, ẩn khi khung thanh toán thật đã hiện trên màn hình
+  const [payCardVisible, setPayCardVisible] = useState(false);
+  const payIo = useRef<IntersectionObserver | null>(null);
+  const payCardRef = useCallback((el: HTMLDivElement | null) => {
+    payIo.current?.disconnect();
+    if (!el) return;
+    payIo.current = new IntersectionObserver(([e]) => setPayCardVisible(e.isIntersecting), { threshold: 0.1 });
+    payIo.current.observe(el);
+  }, []);
   const paid = b?.paymentStatus === 'PAID' ? total : 0;
   const amount = String(Math.round(total));
   const qrUrl = b ? 'https://qr.sepay.vn/img?' + new URLSearchParams({
@@ -366,7 +376,7 @@ export default function PaymentView() {
                       </div>
                     </div>
                   </div>
-                  <div className="bk-total-card">
+                  <div className="bk-total-card" ref={payCardRef}>
                     {!expired && <div className="bk-total"><span>Cần thanh toán</span><strong>{fmtMoney(total)}</strong></div>}
                     <button type="button" className={cx('bk-submit', expired && 'home')} disabled={vnpayBusy} onClick={onSubmit}>
                       {expired ? 'Quay về trang chủ'
@@ -376,6 +386,15 @@ export default function PaymentView() {
                   </div>
                 </div>
               </aside>
+
+              {!expired && (
+                <div className={cx('bk-mbar', payCardVisible && 'hide')} aria-hidden={payCardVisible}>
+                  <div className="bk-mbar-total"><small>Cần thanh toán</small><strong>{fmtMoney(total)}</strong></div>
+                  <button type="button" tabIndex={payCardVisible ? -1 : 0} disabled={vnpayBusy} onClick={onSubmit}>
+                    {method === 'VNPAY' ? 'Thanh toán VNPAY' : 'Thanh toán'}
+                  </button>
+                </div>
+              )}
             </div>
           )}
         </div>
